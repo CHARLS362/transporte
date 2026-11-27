@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 300" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="cielo" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0B1F3A"/>
+      <stop offset="0.6" stop-color="#1E4D8C"/>
+      <stop offset="1" stop-color="#3B82C4"/>
+    </linearGradient>
+    <linearGradient id="lago" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#0E4C7A"/>
+      <stop offset="1" stop-color="#1D8FC9"/>
+    </linearGradient>
+    <linearGradient id="pampa" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#B7791F"/>
+      <stop offset="1" stop-color="#7C4A0E"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="300" fill="url(#cielo)"/>
+  <circle cx="1380" cy="70" r="34" fill="#FDE68A" opacity="0.9"/>
+  <path d="M600 190 L760 90 L840 140 L960 60 L1060 130 L1150 80 L1290 150 L1400 95 L1600 180 L1600 210 L600 210 Z" fill="#9FB6D3" opacity="0.55"/>
+  <path d="M700 200 L820 120 L900 160 L1010 95 L1120 165 L1230 115 L1360 175 L1480 130 L1600 190 L1600 215 L700 215 Z" fill="#DCE6F2"/>
+  <path d="M955 62 L1010 95 L990 100 L975 92 L960 102 L940 90 Z M1148 82 L1190 108 L1170 110 L1150 102 L1135 110 Z" fill="#FFFFFF"/>
+  <rect x="600" y="205" width="1000" height="28" fill="url(#lago)"/>
+  <path d="M700 214 h60 M860 222 h80 M1050 212 h50 M1260 224 h90 M1440 215 h60" stroke="#BFE6FA" stroke-width="2" opacity="0.7"/>
+  <path d="M600 230 L1600 228 L1600 300 L600 300 Z" fill="url(#pampa)"/>
+  <path d="M980 300 C1040 280 1120 262 1230 248 C1300 240 1360 236 1420 232" stroke="#1F2937" stroke-width="26" fill="none"/>
+  <path d="M990 296 C1050 278 1125 262 1232 249 C1300 241 1360 237 1420 233" stroke="#FBBF24" stroke-width="3" stroke-dasharray="18 14" fill="none"/>
+  <g>
+    <circle cx="1232" cy="249" r="16" fill="#EF4444" opacity="0.25"/>
+    <circle cx="1232" cy="249" r="7" fill="#EF4444" stroke="#fff" stroke-width="2.5"/>
+    <circle cx="1105" cy="266" r="12" fill="#F59E0B" opacity="0.25"/>
+    <circle cx="1105" cy="266" r="5.5" fill="#F59E0B" stroke="#fff" stroke-width="2"/>
+  </g>
+  <rect width="1600" height="300" fill="url(#cielo)" opacity="0"/>
+</svg>

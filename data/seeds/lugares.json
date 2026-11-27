@@ -1,0 +1,14 @@
+[
+  {"id": "plaza-armas-puno", "nombre": "Plaza de Armas de Puno", "lat": -15.8402, "lon": -70.0219, "corredor_id": null, "alias": ["plaza de armas de puno", "centro de puno", "plaza de puno"]},
+  {"id": "terminal-terrestre-puno", "nombre": "Terminal Terrestre de Puno", "lat": -15.8317, "lon": -70.0186, "corredor_id": "corredor-pe3s", "alias": ["terminal", "terminal terrestre"]},
+  {"id": "puerto-muelle-puno", "nombre": "Puerto Muelle de Puno", "lat": -15.8349, "lon": -70.0151, "corredor_id": "lacustre-uros-taquile", "alias": ["muelle", "puerto", "uros", "lancha", "lago"]},
+  {"id": "unap-ciudad-universitaria", "nombre": "Ciudad Universitaria UNA-Puno (Av. Floral)", "lat": -15.8245, "lon": -70.0163, "corredor_id": null, "alias": ["unap", "universidad", "floral", "ciudad universitaria"]},
+  {"id": "ovalo-salcedo", "nombre": "Óvalo de Salcedo", "lat": -15.8803, "lon": -70.0135, "corredor_id": "corredor-sur-desaguadero", "alias": ["salcedo", "ovalo"]},
+  {"id": "paucarcolla", "nombre": "Paucarcolla (PE-3S)", "lat": -15.7436, "lon": -70.0561, "corredor_id": "corredor-pe3s", "alias": ["paucarcolla"]},
+  {"id": "caracoto", "nombre": "Caracoto (PE-3S)", "lat": -15.5664, "lon": -70.1021, "corredor_id": "corredor-pe3s", "alias": ["caracoto"]},
+  {"id": "puente-maravillas-juliaca", "nombre": "Puente Maravillas, Juliaca", "lat": -15.5137, "lon": -70.1170, "corredor_id": "corredor-pe3s", "alias": ["puente", "maravillas", "puente maravillas"]},
+  {"id": "plaza-armas-juliaca", "nombre": "Plaza de Armas de Juliaca", "lat": -15.4997, "lon": -70.1333, "corredor_id": "corredor-pe3s", "alias": ["juliaca", "plaza de juliaca"]},
+  {"id": "aeropuerto-juliaca", "nombre": "Aeropuerto Inca Manco Cápac (JUL)", "lat": -15.4671, "lon": -70.1582, "corredor_id": "corredor-pe3s", "alias": ["aeropuerto", "vuelo", "manco capac"]},
+  {"id": "desvio-sillustani", "nombre": "Desvío a Sillustani", "lat": -15.7270, "lon": -70.0700, "corredor_id": "corredor-sillustani", "alias": ["sillustani", "desvio"]},
+  {"id": "chucuito", "nombre": "Chucuito (PE-3S Sur)", "lat": -15.8946, "lon": -69.8906, "corredor_id": "corredor-sur-desaguadero", "alias": ["chucuito"]}
+]

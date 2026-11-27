@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="AltiplanoFlow AI">
+  <defs>
+    <linearGradient id="cielo" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1E4D8C"/>
+      <stop offset="1" stop-color="#0B1F3A"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="url(#cielo)"/>
+  <path d="M6 40 L20 22 L28 31 L38 16 L58 40 Z" fill="#E8EEF6"/>
+  <path d="M33 23 L38 16 L43 23 L40 22 L38 24 L36 22 Z" fill="#FFFFFF"/>
+  <rect x="6" y="40" width="52" height="8" fill="#0EA5E9" opacity="0.85"/>
+  <path d="M10 58 C22 50 30 50 54 44" stroke="#F59E0B" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <path d="M14 55.5 L18 53.5 M26 51 L30 50 M38 48.5 L42 47.5" stroke="#0B1F3A" stroke-width="1.6" stroke-linecap="round"/>
+  <circle cx="48" cy="45.5" r="4.5" fill="#EF4444" stroke="#FFFFFF" stroke-width="2"/>
+</svg>

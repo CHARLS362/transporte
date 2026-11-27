@@ -1,0 +1,68 @@
+// Flota SIMULADA para la demo: vehículos que recorren los corredores reales de corredores_puno.geojson.
+// En producción se reemplaza por posiciones GPS reales (mismo formato GeoJSON).
+
+export interface Vehiculo {
+  ruta: [number, number][];
+  longitudes: number[]; // distancia acumulada por vértice
+  total: number;
+  velocidad: number; // fracción de la ruta por segundo
+  desfase: number; // 0..1
+  ida: boolean;
+  color: string;
+}
+
+const POR_CATEGORIA: Record<string, number> = { urbano: 4, interprovincial: 3, turistico: 1, lacustre: 2 };
+
+function acumulado(ruta: [number, number][]): number[] {
+  const acc = [0];
+  for (let i = 1; i < ruta.length; i++) {
+    const [x1, y1] = ruta[i - 1];
+    const [x2, y2] = ruta[i];
+    acc.push(acc[i - 1] + Math.hypot(x2 - x1, y2 - y1));
+  }
+  return acc;
+}
+
+export function crearFlota(corredores: GeoJSON.FeatureCollection): Vehiculo[] {
+  const flota: Vehiculo[] = [];
+  let semilla = 7;
+  const azar = () => ((semilla = (semilla * 9301 + 49297) % 233280) / 233280);
+  for (const f of corredores.features) {
+    if (f.geometry.type !== "LineString") continue;
+    const ruta = f.geometry.coordinates as [number, number][];
+    const longitudes = acumulado(ruta);
+    const total = longitudes[longitudes.length - 1];
+    if (total === 0) continue;
+    const n = POR_CATEGORIA[(f.properties?.category as string) ?? ""] ?? 2;
+    for (let i = 0; i < n; i++) {
+      flota.push({
+        ruta, longitudes, total, ida: i % 2 === 0, desfase: azar(),
+        velocidad: (0.012 + azar() * 0.012) * (0.25 / Math.max(total, 0.05)),
+        color: (f.properties?.color as string) ?? "#5aa9ff",
+      });
+    }
+  }
+  return flota;
+}
+
+function puntoEn(v: Vehiculo, fraccion: number): [number, number] {
+  const objetivo = fraccion * v.total;
+  let i = 1;
+  while (i < v.longitudes.length - 1 && v.longitudes[i] < objetivo) i++;
+  const tramo = v.longitudes[i] - v.longitudes[i - 1] || 1;
+  const t = (objetivo - v.longitudes[i - 1]) / tramo;
+  const [x1, y1] = v.ruta[i - 1];
+  const [x2, y2] = v.ruta[i];
+  return [x1 + (x2 - x1) * t, y1 + (y2 - y1) * t];
+}
+
+export function posicionesFlota(flota: Vehiculo[], segundos: number): GeoJSON.FeatureCollection {
+  return {
+    type: "FeatureCollection",
+    features: flota.map((v) => {
+      const ciclo = (v.desfase + segundos * v.velocidad) % 2; // ida y vuelta
+      const f = ciclo <= 1 ? ciclo : 2 - ciclo;
+      return { type: "Feature", geometry: { type: "Point", coordinates: puntoEn(v, v.ida ? f : 1 - f) }, properties: { color: v.color } };
+    }),
+  };
+}
