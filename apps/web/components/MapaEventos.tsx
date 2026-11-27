@@ -118,7 +118,8 @@ export default function MapaEventos({ eventos, corredores, estadoRutas, rutaSele
     m.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), "top-right");
 
     m.on("load", () => {
-      m.setTerrain({ source: "relieve", exaggeration: 1.35 });
+      // Sin setTerrain: Puno está a ~3800 m y con elevación 3D la cámara queda bajo el terreno a escala de calle
+      // (mapa en blanco). El relieve se muestra con sombreado (hillshade), que no mueve la cámara.
       m.setSky({ "sky-color": "#bcd6ee", "horizon-color": "#e6eef6", "fog-color": "#eef3f8", "sky-horizon-blend": 0.6, "horizon-fog-blend": 0.7, "fog-ground-blend": 0.4 });
       cargarIconos(m);
 

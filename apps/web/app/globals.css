@@ -254,3 +254,4 @@ button:active:not(:disabled) { transform: scale(0.97); }
 .reporte-plegable > summary::-webkit-details-marker { display: none; }
 .reporte-plegable[open] > summary { background: var(--panel-2); color: var(--nieve); margin-bottom: 8px; }
 .hud-nota { margin: 0; font-size: 0.78rem; color: var(--niebla); }
+.mapa-cargando, .columna-mapa { background: #e9eef3; color: var(--niebla); }

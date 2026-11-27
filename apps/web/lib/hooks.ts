@@ -26,13 +26,19 @@ export function useEstadoVial() {
     }
   }, []);
 
+  // Capas estáticas con reintento: si la API no estaba lista al abrir la página, se cargan en el siguiente ciclo.
+  const estaticos = useRef({ lugares: false, corredores: false });
+  const cargarEstaticos = useCallback(() => {
+    if (!estaticos.current.lugares) api.lugares().then((l) => { setLugares(l); estaticos.current.lugares = true; }).catch(() => undefined);
+    if (!estaticos.current.corredores) api.corredores().then((c) => { setCorredores(c); estaticos.current.corredores = true; }).catch(() => undefined);
+  }, []);
+
   useEffect(() => {
     refrescar();
-    api.lugares().then(setLugares).catch(() => undefined);
-    api.corredores().then(setCorredores).catch(() => undefined);
-    const t = setInterval(refrescar, POLL_MS);
+    cargarEstaticos();
+    const t = setInterval(() => { refrescar(); cargarEstaticos(); }, POLL_MS);
     return () => clearInterval(t);
-  }, [refrescar]);
+  }, [refrescar, cargarEstaticos]);
 
   return { eventos, resumen, lugares, corredores, estadoRutas, conectado, refrescar };
 }
