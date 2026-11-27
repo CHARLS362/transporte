@@ -68,6 +68,11 @@ Todos los skills están versionados y estructurados en [`.agents/skills/`](.agen
 | C7 | 15:07 | `la idea es un monitoreo real del transporte inmersivo ...` | Mapa 3D nocturno, vuelo de cámara, flota simulada sobre corredores reales, pulsos en incidentes graves. |
 | C8 | 15:09 | `piensa en todos los roles ... se severo con el diseño ...` | Una pantalla, cuatro vistas por rol (municipal, pasajero, conductor, turista), cada una con una pregunta y solo sus acciones. |
 | C9 | 15:13 | `en el frontend usa la skill de emils kowalsky` / `instala esto: npx skills@latest add emilkowalski/skills` | Skills instaladas y aplicadas: curvas ease-out, 150–250 ms, presión `scale(0.97)`, escalonado corto, movimiento reducido con fundido. |
+| C10 | 15:23 | `este diseño es muy generico por IA, a codex dile que genere assets profesionales y realiza un rediseño profesional` | Rediseño v2: paleta de severidad distinguible, barra de mando con reloj PET, íconos en el mapa, HUD único (commit `6898b6a`). |
+| C11 | 15:30 | `la idea es una solucion detallada y centrada en la ciudad de puno y juliaca` | Selector Puno / Juliaca / Corredor, datos urbanos demo, lista e indicadores por ciudad. |
+| C12 | 15:38 | `el mapeo de trafico de las rutas ... acorde a las vias ... no vayan por cualquier lado` | `scripts/ajustar_rutas_osrm.py`: rutas por la red vial OSM (OSRM), verificadas sobre teselas OSM (commit `7b4e744`). |
+| C13 | 15:45 | `que sea mas animado, que codex genere recursos ... 3d animado ... funcionalidades conectadas que resuelvan la problematica` | Codex (`gpt-6.1-sol`) generó 7 íconos POI; API de estado de rutas; mapa con relieve 3D, columnas por severidad, flujo animado y flota que frena en rutas afectadas. |
+| C14 | 15:50 | `mejora la interaccion ... que no se vea en color oscuro ... organizacion del frontend` | Tema claro; riel por prioridad: estado de rutas → incidentes → reporte plegable; tocar una ruta la encuadra en el mapa. |
 
 ---
 

@@ -1,17 +1,19 @@
-/* Sala de control nocturna: lago Titicaca de noche (estructura), ocre de puna (acento vial), nieve (texto). */
+/* Tema claro de operación diurna: cielo del altiplano (fondo), azul Titicaca (estructura), ocre de puna (acento vial).
+   Los nombres históricos se conservan: --noche = fondo, --nieve = texto principal, --sobre = texto sobre acento. */
 :root {
-  --noche: #07182a;
+  --noche: #f2f5f8;
   --lago: #0e3b5c;
   --lago-2: #15507a;
-  --panel: #0b2238;
-  --panel-2: #10304d;
-  --ocre: #e0a43a;
-  --nieve: #eef4fa;
-  --niebla: #9fb3c8;
-  --linea: #1d3b58;
-  --foco: #5aa9ff;
+  --panel: #ffffff;
+  --panel-2: #eef3f8;
+  --ocre: #c47f0a;
+  --nieve: #10283f;
+  --niebla: #4f6478;
+  --linea: #d6dfe8;
+  --foco: #1f6fd1;
+  --sobre: #ffffff;
   --fuente: ui-sans-serif, system-ui, sans-serif;
-  color-scheme: dark;
+  color-scheme: light;
 }
 
 * { box-sizing: border-box; }
@@ -27,7 +29,7 @@ h1, h2 { margin: 0; letter-spacing: -0.01em; }
 .encabezado {
   display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 28px;
   padding: 14px 24px; min-height: 100px;
-  background: linear-gradient(90deg, rgb(7 24 42 / 0.98) 0%, rgb(7 24 42 / 0.88) 42%, rgb(7 24 42 / 0.3) 100%),
+  background: linear-gradient(90deg, rgb(255 255 255 / 0.94) 0%, rgb(255 255 255 / 0.94) 42%, rgb(7 24 42 / 0.3) 100%),
     url("/brand/hero.svg") right center / cover no-repeat, var(--noche);
   border-bottom: 1px solid var(--linea);
 }
@@ -60,20 +62,20 @@ h1, h2 { margin: 0; letter-spacing: -0.01em; }
 .columna-mapa .mapa { position: absolute; inset: 0; background: #0a1a2b; }
 .mapa-cargando { display: grid; place-items: center; color: var(--niebla); }
 .leyenda, .flota { position: absolute; left: 16px; margin: 0; padding: 7px 12px; list-style: none; display: flex; gap: 14px; align-items: center;
-  background: rgb(7 24 42 / 0.86); border: 1px solid var(--linea); border-radius: 8px; font-size: 0.84rem; font-weight: 600; backdrop-filter: blur(6px); }
+  background: rgb(255 255 255 / 0.94); border: 1px solid var(--linea); border-radius: 8px; font-size: 0.84rem; font-weight: 600; backdrop-filter: blur(6px); }
 .leyenda { bottom: 16px; text-transform: capitalize; }
 .flota { bottom: 58px; }
 .leyenda i, .flota i { display: inline-block; width: 11px; height: 11px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; }
 .flota strong { font-variant-numeric: tabular-nums; }
 .camara { position: absolute; right: 16px; bottom: 16px; display: flex; gap: 6px; }
-.camara button { background: rgb(7 24 42 / 0.86); border: 1px solid var(--linea); border-radius: 8px; padding: 6px 12px; font-weight: 600; font-size: 0.84rem; cursor: pointer; min-height: 36px; }
+.camara button { background: rgb(255 255 255 / 0.94); border: 1px solid var(--linea); border-radius: 8px; padding: 6px 12px; font-weight: 600; font-size: 0.84rem; cursor: pointer; min-height: 36px; }
 .camara button[aria-pressed="true"] { border-color: var(--ocre); color: var(--ocre); }
 
 .riel { background: var(--panel); border-left: 1px solid var(--linea); display: flex; flex-direction: column; min-height: 0; overflow: hidden; }
 .bloque { padding: 16px 20px; }
 .bloque + .bloque { border-top: 1px solid var(--linea); }
 .bloque h2 { font-size: 1.05rem; font-weight: 700; margin-bottom: 10px; display: flex; align-items: center; gap: 8px; }
-.contador { background: var(--ocre); color: var(--noche); border-radius: 999px; padding: 0 9px; font-size: 0.8rem; font-weight: 800; }
+.contador { background: var(--ocre); color: var(--sobre); border-radius: 999px; padding: 0 9px; font-size: 0.8rem; font-weight: 800; }
 
 .reporte { display: flex; flex-direction: column; gap: 8px; }
 .reporte label { font-weight: 600; font-size: 0.9rem; color: var(--niebla); }
@@ -83,7 +85,7 @@ h1, h2 { margin: 0; letter-spacing: -0.01em; }
 .ejemplos { display: flex; flex-wrap: wrap; gap: 6px; }
 .ejemplos button { border: 1px dashed var(--niebla); background: transparent; color: var(--niebla); border-radius: 6px; padding: 3px 10px; font-size: 0.83rem; cursor: pointer; }
 .ejemplos button:hover { border-style: solid; color: var(--nieve); }
-.primario { min-height: 46px; border: 0; border-radius: 8px; background: var(--ocre); color: var(--noche); font-weight: 800; cursor: pointer; margin-top: 6px; }
+.primario { min-height: 46px; border: 0; border-radius: 8px; background: var(--ocre); color: var(--sobre); font-weight: 800; cursor: pointer; margin-top: 6px; }
 .primario:hover:not(:disabled) { filter: brightness(1.08); }
 .primario:disabled { opacity: 0.45; cursor: not-allowed; }
 .mensaje { margin: 4px 0 0; padding: 8px 10px; border-radius: 6px; font-weight: 600; font-size: 0.9rem; }
@@ -105,14 +107,14 @@ h1, h2 { margin: 0; letter-spacing: -0.01em; }
 .evento-meta .demo { color: #f6d38f; font-weight: 600; }
 .acciones { display: flex; gap: 8px; margin: 10px 0 0 50px; }
 .acciones button { display: inline-flex; align-items: center; justify-content: center; gap: 6px; flex: 1; min-height: 42px; border-radius: 8px;
-  border: 1.5px solid var(--nieve); background: var(--nieve); color: var(--noche); font-weight: 700; font-size: 0.86rem; cursor: pointer; }
+  border: 1.5px solid var(--nieve); background: var(--nieve); color: var(--sobre); font-weight: 700; font-size: 0.86rem; cursor: pointer; }
 .acciones button.secundario { background: transparent; color: var(--nieve); border-color: var(--linea); }
 .acciones button:disabled { opacity: 0.7; cursor: progress; }
 .vacio { color: var(--niebla); margin: 0; }
 
 .pie { display: flex; flex-wrap: wrap; gap: 4px 24px; padding: 7px 24px; color: #7f95ab; font-size: 0.8rem; border-top: 1px solid var(--linea); background: var(--noche); }
 
-.maplibregl-ctrl-attrib { background: rgb(7 24 42 / 0.8) !important; color: var(--niebla); }
+.maplibregl-ctrl-attrib { background: rgb(255 255 255 / 0.94) !important; color: var(--niebla); }
 .maplibregl-ctrl-attrib a { color: var(--niebla) !important; }
 
 @media (prefers-reduced-motion: reduce) { .conexion.ok .punto { animation: none; } }
@@ -131,7 +133,7 @@ h1, h2 { margin: 0; letter-spacing: -0.01em; }
 .roles { padding: 12px 20px 10px; border-bottom: 1px solid var(--linea); background: var(--noche); }
 .roles-botones { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; background: var(--panel); padding: 4px; border-radius: 10px; border: 1px solid var(--linea); }
 .roles-botones button { border: 0; background: transparent; color: var(--niebla); font-weight: 700; font-size: 0.86rem; padding: 8px 4px; border-radius: 7px; cursor: pointer; min-height: 38px; }
-.roles-botones button[aria-selected="true"] { background: var(--nieve); color: var(--noche); }
+.roles-botones button[aria-selected="true"] { background: var(--nieve); color: var(--sobre); }
 .roles-pregunta { margin: 8px 2px 0; font-size: 1rem; font-weight: 700; }
 
 .veredicto { border-left: 6px solid var(--v); }
@@ -193,7 +195,7 @@ button:active:not(:disabled) { transform: scale(0.97); }
 .flota, .leyenda { display: none; }
 .hud {
   position: absolute; left: 16px; bottom: 16px; display: flex; flex-direction: column; gap: 8px;
-  padding: 12px 14px; background: rgb(7 24 42 / 0.88); border: 1px solid var(--linea); border-radius: 10px;
+  padding: 12px 14px; background: rgb(255 255 255 / 0.94); border: 1px solid var(--linea); border-radius: 10px;
   backdrop-filter: blur(8px); font-size: 0.82rem; max-width: 360px;
 }
 .hud p { margin: 0; }
@@ -216,10 +218,39 @@ button:active:not(:disabled) { transform: scale(0.97); }
 
 /* v3: selector de ciudad (control segmentado sobre el mapa) */
 .ciudades { position: absolute; top: 14px; left: 14px; z-index: 2; display: flex; padding: 3px; gap: 2px;
-  background: rgb(7 24 42 / 0.9); border: 1px solid var(--linea); border-radius: 10px; }
+  background: rgb(255 255 255 / 0.94); border: 1px solid var(--linea); border-radius: 10px; }
 .ciudades button { background: none; border: 0; border-radius: 7px; padding: 7px 14px; min-height: 36px; color: var(--niebla);
   font: inherit; font-weight: 600; font-size: 0.9rem; cursor: pointer; transition: transform 160ms var(--ease-out), background-color 160ms ease; }
-.ciudades button[aria-pressed="true"] { background: var(--ocre); color: var(--noche); }
+.ciudades button[aria-pressed="true"] { background: var(--ocre); color: var(--sobre); }
 .ciudades button:active { transform: scale(0.97); }
 .ciudades button:focus-visible { outline: 2px solid var(--nieve); outline-offset: 2px; }
 @media (hover: hover) and (pointer: fine) { .ciudades button[aria-pressed="false"]:hover { color: var(--nieve); } }
+
+/* v4 tema claro: superficies elevadas con sombra suave en lugar de bordes oscuros */
+.mando { background: var(--panel); border-bottom: 1px solid var(--linea); box-shadow: 0 1px 0 rgb(16 40 63 / 0.04); }
+.hud, .ciudades, .camara button, .popup-poi .maplibregl-popup-content { box-shadow: 0 4px 16px rgb(16 40 63 / 0.12); }
+.aviso-demo { background: #fff6e2; color: #6b4a07; border-bottom: 1px solid #f0dcae; }
+.riel { background: var(--panel); border-left: 1px solid var(--linea); }
+.pie { background: var(--panel); color: var(--niebla); border-top: 1px solid var(--linea); }
+.popup-poi .maplibregl-popup-content { font-weight: 600; color: var(--nieve); padding: 6px 10px; border-radius: 8px; }
+
+/* Estado de rutas: la respuesta principal para pasajero y conductor */
+.rutas { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.ruta { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 10px; width: 100%; text-align: left;
+  padding: 10px 12px; border: 1px solid var(--linea); border-radius: 10px; background: var(--panel); cursor: pointer;
+  transition: transform 160ms var(--ease-out), border-color 160ms ease; }
+.ruta:active { transform: scale(0.98); }
+.ruta[aria-pressed="true"] { border-color: var(--lago-2); box-shadow: 0 0 0 2px rgb(21 80 122 / 0.15); }
+.ruta-codigo { font-weight: 800; font-size: 0.85rem; min-width: 64px; padding: 3px 8px; border-radius: 6px; background: var(--panel-2); text-align: center; }
+.ruta-nombre { font-size: 0.86rem; color: var(--niebla); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ruta-estado { font-size: 0.8rem; font-weight: 800; padding: 3px 10px; border-radius: 999px; color: #fff; }
+.resumen-rutas { display: flex; gap: 8px; margin: 0 0 10px; font-size: 0.85rem; color: var(--niebla); }
+.resumen-rutas b { color: var(--nieve); }
+@media (hover: hover) and (pointer: fine) { .ruta:hover { border-color: var(--lago-2); } }
+
+/* Reporte como acción desplegable: no compite con la información */
+.reporte-plegable > summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 44px; border-radius: 10px; background: var(--lago); color: #fff; font-weight: 700; }
+.reporte-plegable > summary::-webkit-details-marker { display: none; }
+.reporte-plegable[open] > summary { background: var(--panel-2); color: var(--nieve); margin-bottom: 8px; }
+.hud-nota { margin: 0; font-size: 0.78rem; color: var(--niebla); }

@@ -3,29 +3,46 @@
 import maplibregl, { type GeoJSONSource, type Map as MapaML } from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
 import { useEffect, useRef } from "react";
-import { SEVERIDAD_COLOR, type EventoVial } from "@/lib/api";
+import { ESTADO_RUTA_COLOR, SEVERIDAD_COLOR, type EstadoRuta, type EventoVial, type Severidad, type TipoEvento } from "@/lib/api";
+import { VISTAS, type Vista } from "@/lib/ciudades";
 import { crearFlota, posicionesFlota, type Vehiculo } from "@/lib/flota";
 import { iconoDataUrl } from "@/lib/iconos";
-import type { TipoEvento } from "@/lib/api";
-import { VISTAS, type Vista } from "@/lib/ciudades";
 
 const TIPOS: TipoEvento[] = ["bloqueo", "accidente", "granizo", "neblina", "helada", "obra", "congestion", "otro"];
+/** Íconos de puntos de interés generados por Codex (public/assets/poi), coloreados al cargarlos. */
+const POIS: Record<string, string> = { terminal: "terminal", aeropuerto: "aeropuerto", muelle: "muelle", paradero: "paradero" };
+const ALTURA_M: Record<Severidad, number> = { baja: 70, media: 140, alta: 240, critica: 340 };
 
-/** Corredores por categoría: el eje interprovincial manda; el resto acompaña en tonos fríos. */
-const COLOR_CORREDOR: maplibregl.ExpressionSpecification = ["match", ["get", "category"],
-  "interprovincial", "#E0A43A", "urbano", "#7FA6CC", "lacustre", "#38BDF8", "turistico", "#A3B4C8", "#7FA6CC"];
+/** Color por estado de la ruta; si fluye, color de su categoría. */
+const COLOR_RUTA: maplibregl.ExpressionSpecification = ["match", ["get", "estado"],
+  "interrumpida", ESTADO_RUTA_COLOR.interrumpida, "lenta", ESTADO_RUTA_COLOR.lenta,
+  ["match", ["get", "category"], "interprovincial", "#C47F0A", "urbano", "#2E6FA8", "lacustre", "#0E8FC7", "turistico", "#6B7F94", "#2E6FA8"]];
+
+// Secuencia de guiones para el flujo animado sobre las rutas (dasharray por pasos).
+const FLUJO: number[][] = [[0, 4, 3], [0.5, 4, 2.5], [1, 4, 2], [1.5, 4, 1.5], [2, 4, 1], [2.5, 4, 0.5], [3, 4, 0],
+  [0, 0.5, 3, 3.5], [0, 1, 3, 3], [0, 1.5, 3, 2.5], [0, 2, 3, 2], [0, 2.5, 3, 1.5], [0, 3, 3, 1], [0, 3.5, 3, 0.5]];
+
+function cargarImagen(m: MapaML, id: string, url: string, px = 48) {
+  const img = new Image(px, px);
+  img.onload = () => { if (!m.hasImage(id)) m.addImage(id, img, { pixelRatio: 2 }); };
+  img.src = url;
+}
 
 function cargarIconos(m: MapaML) {
-  for (const tipo of TIPOS) {
-    const img = new Image(48, 48);
-    img.onload = () => { if (!m.hasImage(`ico-${tipo}`)) m.addImage(`ico-${tipo}`, img, { pixelRatio: 2 }); };
-    img.src = iconoDataUrl(tipo);
+  for (const tipo of TIPOS) cargarImagen(m, `ico-${tipo}`, iconoDataUrl(tipo));
+  for (const [cat, archivo] of Object.entries(POIS)) {
+    fetch(`/assets/poi/${archivo}.svg`).then((r) => r.text()).then((svg) => {
+      const coloreado = svg.replace(/currentColor/g, "#07182A").replace("<svg ", '<svg width="48" height="48" ');
+      cargarImagen(m, `poi-${cat}`, `data:image/svg+xml;charset=utf-8,${encodeURIComponent(coloreado)}`);
+    }).catch(() => undefined);
   }
 }
 
 interface Props {
   eventos: EventoVial[];
   corredores: GeoJSON.FeatureCollection | null;
+  estadoRutas: EstadoRuta[];
+  rutaSeleccionada: string | null;
   seleccionado: string | null;
   vista3d: boolean;
   vista: Vista;
@@ -36,105 +53,149 @@ interface Props {
 const ESTILO: maplibregl.StyleSpecification = {
   version: 8,
   sources: {
-    base: {
-      type: "raster",
-      tiles: ["https://tile.openstreetmap.org/{z}/{x}/{y}.png"],
-      tileSize: 256,
-      attribution: "© colaboradores de OpenStreetMap",
-      maxzoom: 19,
-    },
+    base: { type: "raster", tiles: ["https://tile.openstreetmap.org/{z}/{x}/{y}.png"], tileSize: 256,
+      attribution: "© colaboradores de OpenStreetMap", maxzoom: 19 },
+    // Relieve real sin claves: modelo de elevación abierto (Terrarium, AWS Open Data / Mapzen).
+    relieve: { type: "raster-dem", tiles: ["https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png"],
+      tileSize: 256, encoding: "terrarium", maxzoom: 14, attribution: "Elevación: Mapzen / AWS Open Data" },
   },
-  layers: [{ id: "base", type: "raster", source: "base", // Modo noche sin claves: OSM invertido (brillo min>max) + rotación de tono para mantener el agua azul.
-    paint: { "raster-brightness-min": 0.78, "raster-brightness-max": 0.06, "raster-hue-rotate": 180, "raster-saturation": -0.55, "raster-contrast": 0.15 } }],
+  layers: [
+    // Mapa claro: OSM levemente desaturado para que rutas e incidentes resalten.
+    { id: "base", type: "raster", source: "base", paint: { "raster-saturation": -0.45, "raster-contrast": -0.05, "raster-brightness-min": 0.08 } },
+    { id: "sombras", type: "hillshade", source: "relieve",
+      paint: { "hillshade-shadow-color": "#5b6b7a", "hillshade-highlight-color": "#ffffff", "hillshade-accent-color": "#8a9aa8", "hillshade-exaggeration": 0.35 } },
+  ],
 };
 
-const CENTRO: [number, number] = [-70.08, -15.66];
 const VACIO: GeoJSON.FeatureCollection = { type: "FeatureCollection", features: [] };
 
-function eventosGeoJSON(eventos: EventoVial[]): GeoJSON.FeatureCollection {
+/** Cada incidente como columna 3D (cuadrado de ~70 m) cuya altura indica la severidad. */
+function columnasGeoJSON(eventos: EventoVial[]): GeoJSON.FeatureCollection {
   return {
     type: "FeatureCollection",
-    features: eventos.map((e) => ({
-      type: "Feature",
-      geometry: { type: "Point", coordinates: [e.lon, e.lat] },
-      properties: { id: e.id, tipo: e.tipo, color: SEVERIDAD_COLOR[e.severidad], grave: e.severidad === "alta" || e.severidad === "critica" },
-    })),
+    features: eventos.map((e) => {
+      const dy = 0.00032;
+      const dx = dy / Math.cos((e.lat * Math.PI) / 180);
+      return {
+        type: "Feature",
+        geometry: { type: "Polygon", coordinates: [[[e.lon - dx, e.lat - dy], [e.lon + dx, e.lat - dy], [e.lon + dx, e.lat + dy], [e.lon - dx, e.lat + dy], [e.lon - dx, e.lat - dy]]] },
+        properties: { id: e.id, color: SEVERIDAD_COLOR[e.severidad], altura: ALTURA_M[e.severidad], grave: e.severidad === "alta" || e.severidad === "critica" },
+      };
+    }),
   };
 }
 
-export default function MapaEventos({ eventos, corredores, seleccionado, vista3d, vista, onSeleccionar, onFlota }: Props) {
+function puntosEventos(eventos: EventoVial[]): GeoJSON.FeatureCollection {
+  return { type: "FeatureCollection", features: eventos.map((e) => ({ type: "Feature", geometry: { type: "Point", coordinates: [e.lon, e.lat] },
+    properties: { id: e.id, tipo: e.tipo, color: SEVERIDAD_COLOR[e.severidad], grave: e.severidad === "alta" || e.severidad === "critica" } })) };
+}
+
+function conEstado(corredores: GeoJSON.FeatureCollection, estados: EstadoRuta[]): GeoJSON.FeatureCollection {
+  const porId = new Map(estados.map((e) => [e.id, e.estado]));
+  return { ...corredores, features: corredores.features.map((f) => ({ ...f,
+    properties: { ...f.properties, estado: porId.get(String(f.properties?.id)) ?? "fluida" } })) };
+}
+
+export default function MapaEventos({ eventos, corredores, estadoRutas, rutaSeleccionada, seleccionado, vista3d, vista, onSeleccionar, onFlota }: Props) {
   const contenedor = useRef<HTMLDivElement>(null);
   const mapa = useRef<MapaML | null>(null);
   const listo = useRef(false);
   const flota = useRef<Vehiculo[]>([]);
+  const factores = useRef<Record<string, number>>({});
   const vistaInicial = useRef(vista);
   const callbacks = useRef({ onSeleccionar, onFlota });
   callbacks.current = { onSeleccionar, onFlota };
+  factores.current = Object.fromEntries(estadoRutas.map((e) => [e.id, e.velocidad_relativa]));
 
-  // Creación única del mapa + vuelo de cámara inicial (único momento animado orquestado).
   useEffect(() => {
     if (!contenedor.current || mapa.current) return;
     const reducirMovimiento = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const v0 = VISTAS[vistaInicial.current];
     const m = new maplibregl.Map({
-      container: contenedor.current, style: ESTILO, center: CENTRO, zoom: reducirMovimiento ? 9.3 : 7,
-      pitch: reducirMovimiento ? 45 : 0, bearing: 0, attributionControl: { compact: true }, maxPitch: 70,
+      container: contenedor.current, style: ESTILO, center: v0.centro, zoom: reducirMovimiento ? v0.zoom : v0.zoom - 3,
+      pitch: reducirMovimiento ? 55 : 0, bearing: 0, attributionControl: { compact: true }, maxPitch: 75,
     });
     m.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), "top-right");
 
     m.on("load", () => {
+      m.setTerrain({ source: "relieve", exaggeration: 1.35 });
+      m.setSky({ "sky-color": "#bcd6ee", "horizon-color": "#e6eef6", "fog-color": "#eef3f8", "sky-horizon-blend": 0.6, "horizon-fog-blend": 0.7, "fog-ground-blend": 0.4 });
       cargarIconos(m);
+
       m.addSource("corredores", { type: "geojson", data: VACIO });
+      m.addLayer({ id: "ruta-resaltada", type: "line", source: "corredores", filter: ["==", ["get", "id"], ""],
+        layout: { "line-cap": "round", "line-join": "round" }, paint: { "line-color": "#15507A", "line-width": 16, "line-opacity": 0.2, "line-blur": 4 } });
       m.addLayer({ id: "corredores-brillo", type: "line", source: "corredores",
-        filter: ["all", ["==", ["geometry-type"], "LineString"], ["==", ["get", "category"], "interprovincial"]],
-        paint: { "line-color": "#E0A43A", "line-width": 14, "line-opacity": 0.16, "line-blur": 6 } });
+        filter: ["all", ["==", ["geometry-type"], "LineString"], ["!=", ["get", "estado"], "fluida"]],
+        paint: { "line-color": COLOR_RUTA, "line-width": 12, "line-opacity": 0.25, "line-blur": 5 } });
       m.addLayer({ id: "corredores", type: "line", source: "corredores", filter: ["==", ["geometry-type"], "LineString"],
         layout: { "line-cap": "round", "line-join": "round" },
-        paint: {
-          "line-color": COLOR_CORREDOR,
-          "line-width": ["match", ["get", "category"], "interprovincial", 4, 2.2],
-          "line-opacity": ["match", ["get", "category"], "interprovincial", 1, 0.75],
-          "line-dasharray": ["match", ["get", "category"], "lacustre", ["literal", [1.5, 1.5]], "turistico", ["literal", [3, 2]], ["literal", [1, 0]]],
-        } });
+        paint: { "line-color": COLOR_RUTA, "line-width": ["match", ["get", "category"], "interprovincial", 4.5, 3],
+          "line-opacity": 0.9, "line-dasharray": ["match", ["get", "category"], "lacustre", ["literal", [1.5, 1.5]], ["literal", [1, 0]]] } });
+      m.addLayer({ id: "corredores-flujo", type: "line", source: "corredores",
+        filter: ["all", ["==", ["geometry-type"], "LineString"], ["!=", ["get", "estado"], "interrumpida"], ["!=", ["get", "category"], "lacustre"]],
+        layout: { "line-join": "round" },
+        paint: { "line-color": "#FFFFFF", "line-width": 1.8, "line-opacity": 0.9, "line-dasharray": FLUJO[0] } });
+
+      m.addSource("pois", { type: "geojson", data: VACIO });
+      m.addLayer({ id: "pois-fondo", type: "circle", source: "pois",
+        paint: { "circle-radius": 13, "circle-color": "#FFFFFF", "circle-stroke-color": "#C47F0A", "circle-stroke-width": 2 } });
+      m.addLayer({ id: "pois-icono", type: "symbol", source: "pois",
+        layout: { "icon-image": ["concat", "poi-", ["get", "category"]], "icon-size": 0.62, "icon-allow-overlap": true } });
 
       m.addSource("flota", { type: "geojson", data: VACIO });
       m.addLayer({ id: "flota", type: "circle", source: "flota",
-        paint: { "circle-radius": 3.2, "circle-color": "#F4F8FC", "circle-opacity": 0.95,
+        paint: { "circle-radius": 3.4, "circle-color": ["case", ["get", "lento"], "#F2B233", "#FFFFFF"], "circle-opacity": 0.95,
           "circle-stroke-color": ["get", "color"], "circle-stroke-width": 2 } });
+
+      m.addSource("columnas", { type: "geojson", data: VACIO });
+      m.addLayer({ id: "columnas", type: "fill-extrusion", source: "columnas",
+        paint: { "fill-extrusion-color": ["get", "color"], "fill-extrusion-height": ["get", "altura"], "fill-extrusion-opacity": 0.85 } });
 
       m.addSource("eventos", { type: "geojson", data: VACIO });
       m.addLayer({ id: "eventos-pulso", type: "circle", source: "eventos", filter: ["==", ["get", "grave"], true],
-        paint: { "circle-radius": 16, "circle-color": ["get", "color"], "circle-opacity": 0.35 } });
+        paint: { "circle-radius": 16, "circle-color": ["get", "color"], "circle-opacity": 0.35, "circle-pitch-alignment": "map" } });
       m.addLayer({ id: "eventos", type: "circle", source: "eventos",
-        paint: { "circle-radius": 13, "circle-color": ["get", "color"], "circle-stroke-color": "#07182A", "circle-stroke-width": 2.5 } });
+        paint: { "circle-radius": 13, "circle-color": ["get", "color"], "circle-stroke-color": "#FFFFFF", "circle-stroke-width": 2.5 } });
       m.addLayer({ id: "eventos-icono", type: "symbol", source: "eventos",
         layout: { "icon-image": ["concat", "ico-", ["get", "tipo"]], "icon-size": 0.62, "icon-allow-overlap": true, "icon-ignore-placement": true } });
 
-      m.on("click", "eventos-icono", (ev) => {
-        const id = ev.features?.[0]?.properties?.id as string | undefined;
-        if (id) callbacks.current.onSeleccionar(id);
+      const popup = new maplibregl.Popup({ closeButton: false, closeOnClick: false, className: "popup-poi", offset: 16 });
+      m.on("mouseenter", "pois-fondo", (ev) => {
+        const f = ev.features?.[0];
+        if (!f) return;
+        popup.setLngLat((f.geometry as GeoJSON.Point).coordinates as [number, number]).setText(String(f.properties?.name ?? "")).addTo(m);
       });
-      m.on("mouseenter", "eventos", () => (m.getCanvas().style.cursor = "pointer"));
-      m.on("mouseleave", "eventos", () => (m.getCanvas().style.cursor = ""));
+      m.on("mouseleave", "pois-fondo", () => popup.remove());
+      for (const capa of ["eventos-icono", "columnas"]) {
+        m.on("click", capa, (ev) => {
+          const id = ev.features?.[0]?.properties?.id as string | undefined;
+          if (id) callbacks.current.onSeleccionar(id);
+        });
+        m.on("mouseenter", capa, () => (m.getCanvas().style.cursor = "pointer"));
+        m.on("mouseleave", capa, () => (m.getCanvas().style.cursor = ""));
+      }
       listo.current = true;
       m.fire("datos-listos");
-      const v = VISTAS[vistaInicial.current];
-      if (!reducirMovimiento) m.flyTo({ center: v.centro, zoom: v.zoom, pitch: 52, bearing: -18, duration: 3500, essential: true });
-      else m.jumpTo({ center: v.centro, zoom: v.zoom });
+      if (!reducirMovimiento) m.flyTo({ center: v0.centro, zoom: v0.zoom, pitch: 58, bearing: -20, duration: 3500, essential: true });
     });
 
-    // Bucle de animación (~15 fps): flota simulada y pulso de eventos graves.
+    // Bucle (~15 fps): flota con velocidad según el estado de su ruta, flujo de tráfico y latido de columnas graves.
     let raf = 0;
     let ultimo = 0;
-    const inicio = performance.now();
     const animar = (t: number) => {
       raf = requestAnimationFrame(animar);
       if (t - ultimo < 66 || !listo.current) return;
+      const dt = ultimo ? Math.min((t - ultimo) / 1000, 0.25) : 0;
       ultimo = t;
-      const seg = (t - inicio) / 1000;
-      (m.getSource("flota") as GeoJSONSource | undefined)?.setData(posicionesFlota(flota.current, seg));
+      (m.getSource("flota") as GeoJSONSource | undefined)?.setData(posicionesFlota(flota.current, dt, factores.current));
+      const seg = t / 1000;
       const fase = (seg % 1.6) / 1.6;
       m.setPaintProperty("eventos-pulso", "circle-radius", 14 + fase * 22);
       m.setPaintProperty("eventos-pulso", "circle-opacity", 0.45 * (1 - fase));
+      m.setPaintProperty("corredores-flujo", "line-dasharray", FLUJO[Math.floor(seg * 10) % FLUJO.length]);
+      const latido = 1 + 0.18 * Math.sin(seg * 4);
+      m.setPaintProperty("columnas", "fill-extrusion-height", ["*", ["get", "altura"], ["case", ["get", "grave"], latido, 1]]);
     };
     if (!reducirMovimiento) raf = requestAnimationFrame(animar);
 
@@ -143,36 +204,48 @@ export default function MapaEventos({ eventos, corredores, seleccionado, vista3d
     return () => { cancelAnimationFrame(raf); m.remove(); mapa.current = null; listo.current = false; };
   }, []);
 
-  // Datos: setData() sin recrear capas (skill maplibre-command-ui).
+  // Datos: setData() sin recrear capas.
   useEffect(() => {
     const m = mapa.current;
     if (!m) return;
     const aplicar = () => {
-      (m.getSource("eventos") as GeoJSONSource | undefined)?.setData(eventosGeoJSON(eventos));
-      if (corredores) {
-        (m.getSource("corredores") as GeoJSONSource | undefined)?.setData(corredores);
-        if (flota.current.length === 0) {
-          flota.current = crearFlota(corredores);
-          (m.getSource("flota") as GeoJSONSource | undefined)?.setData(posicionesFlota(flota.current, 0));
-          callbacks.current.onFlota(flota.current.length);
-        }
+      (m.getSource("eventos") as GeoJSONSource | undefined)?.setData(puntosEventos(eventos));
+      (m.getSource("columnas") as GeoJSONSource | undefined)?.setData(columnasGeoJSON(eventos));
+      if (!corredores) return;
+      (m.getSource("corredores") as GeoJSONSource | undefined)?.setData(conEstado(corredores, estadoRutas));
+      (m.getSource("pois") as GeoJSONSource | undefined)?.setData({ type: "FeatureCollection",
+        features: corredores.features.filter((f) => f.geometry.type === "Point" && String(f.properties?.category) in POIS) });
+      if (flota.current.length === 0) {
+        flota.current = crearFlota(corredores);
+        callbacks.current.onFlota(flota.current.length);
       }
     };
     if (listo.current) aplicar(); else m.once("datos-listos", aplicar);
-  }, [eventos, corredores]);
+  }, [eventos, corredores, estadoRutas]);
 
   useEffect(() => {
     const m = mapa.current;
-    if (m && listo.current) m.easeTo({ pitch: vista3d ? 52 : 0, bearing: vista3d ? -18 : 0, duration: 900 });
+    if (m && listo.current) m.easeTo({ pitch: vista3d ? 58 : 0, bearing: vista3d ? -20 : 0, duration: 900 });
   }, [vista3d]);
 
-  // Cambio de ciudad: vuelo de cámara a escala de calle (o regional para el corredor).
   useEffect(() => {
     const m = mapa.current;
     if (!m || !listo.current) return;
     const v = VISTAS[vista];
     m.flyTo({ center: v.centro, zoom: v.zoom, speed: 1.4, essential: true });
   }, [vista]);
+
+  // Ruta elegida en el panel: resaltado y encuadre de todo su recorrido.
+  useEffect(() => {
+    const m = mapa.current;
+    if (!m || !listo.current) return;
+    m.setFilter("ruta-resaltada", ["==", ["get", "id"], rutaSeleccionada ?? ""]);
+    const f = corredores?.features.find((x) => x.properties?.id === rutaSeleccionada);
+    if (f?.geometry.type !== "LineString") return;
+    const b = new maplibregl.LngLatBounds();
+    for (const c of f.geometry.coordinates) b.extend(c as [number, number]);
+    m.fitBounds(b, { padding: 80, pitch: vista3d ? 50 : 0, duration: 1200 });
+  }, [rutaSeleccionada, corredores, vista3d]);
 
   useEffect(() => {
     const e = eventos.find((x) => x.id === seleccionado);

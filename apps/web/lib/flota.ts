@@ -6,9 +6,10 @@ export interface Vehiculo {
   longitudes: number[]; // distancia acumulada por vértice
   total: number;
   velocidad: number; // fracción de la ruta por segundo
-  desfase: number; // 0..1
   ida: boolean;
   color: string;
+  rutaId: string;
+  fase: number; // 0..2 (ida y vuelta)
 }
 
 const POR_CATEGORIA: Record<string, number> = { urbano: 4, interprovincial: 3, turistico: 1, lacustre: 2 };
@@ -36,7 +37,8 @@ export function crearFlota(corredores: GeoJSON.FeatureCollection): Vehiculo[] {
     const n = POR_CATEGORIA[(f.properties?.category as string) ?? ""] ?? 2;
     for (let i = 0; i < n; i++) {
       flota.push({
-        ruta, longitudes, total, ida: i % 2 === 0, desfase: azar(),
+        ruta, longitudes, total, ida: i % 2 === 0, fase: azar() * 2,
+        rutaId: String(f.properties?.id ?? ""),
         velocidad: (0.012 + azar() * 0.012) * (0.25 / Math.max(total, 0.05)),
         color: (f.properties?.color as string) ?? "#5aa9ff",
       });
@@ -62,13 +64,14 @@ function puntoEn(v: Vehiculo, fraccion: number): [number, number] {
   return [x1 + (x2 - x1) * t, y1 + (y2 - y1) * t];
 }
 
-export function posicionesFlota(flota: Vehiculo[], segundos: number): GeoJSON.FeatureCollection {
+/** Avanza la flota dt segundos. `factor` (0..1) por ruta: el tráfico se frena donde hay incidentes. */
+export function posicionesFlota(flota: Vehiculo[], dt: number, factor: Record<string, number> = {}): GeoJSON.FeatureCollection {
   return {
     type: "FeatureCollection",
     features: flota.map((v) => {
-      const ciclo = (v.desfase + segundos * v.velocidad) % 2; // ida y vuelta
-      const f = ciclo <= 1 ? ciclo : 2 - ciclo;
-      return { type: "Feature", geometry: { type: "Point", coordinates: puntoEn(v, v.ida ? f : 1 - f) }, properties: { color: v.color } };
+      v.fase = (v.fase + dt * v.velocidad * (factor[v.rutaId] ?? 1)) % 2; // ida y vuelta
+      const f = v.fase <= 1 ? v.fase : 2 - v.fase;
+      return { type: "Feature", geometry: { type: "Point", coordinates: puntoEn(v, v.ida ? f : 1 - f) }, properties: { color: v.color, lento: (factor[v.rutaId] ?? 1) < 0.5 } };
     }),
   };
 }

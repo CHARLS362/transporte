@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { api, type EventoVial, type Lugar, type Resumen } from "@/lib/api";
+import { api, type EstadoRuta, type EventoVial, type Lugar, type Resumen } from "@/lib/api";
 
 const POLL_MS = 3000;
 
@@ -11,13 +11,15 @@ export function useEstadoVial() {
   const [resumen, setResumen] = useState<Resumen | null>(null);
   const [lugares, setLugares] = useState<Lugar[]>([]);
   const [corredores, setCorredores] = useState<GeoJSON.FeatureCollection | null>(null);
+  const [estadoRutas, setEstadoRutas] = useState<EstadoRuta[]>([]);
   const [conectado, setConectado] = useState(true);
 
   const refrescar = useCallback(async () => {
     try {
-      const [ev, rs] = await Promise.all([api.eventos(), api.resumen()]);
+      const [ev, rs, er] = await Promise.all([api.eventos(), api.resumen(), api.estadoRutas()]);
       setEventos(ev);
       setResumen(rs);
+      setEstadoRutas(er);
       setConectado(true);
     } catch {
       setConectado(false);
@@ -32,7 +34,7 @@ export function useEstadoVial() {
     return () => clearInterval(t);
   }, [refrescar]);
 
-  return { eventos, resumen, lugares, corredores, conectado, refrescar };
+  return { eventos, resumen, lugares, corredores, estadoRutas, conectado, refrescar };
 }
 
 /** Reproduce la alerta: MP3 de ElevenLabs si la API lo entrega (200); si no (204/red), voz del navegador. */

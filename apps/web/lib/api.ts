@@ -21,6 +21,8 @@ export interface EventoVial {
 
 export interface Lugar { id: string; nombre: string; lat: number; lon: number; corredor_id: string | null }
 export interface Resumen { activos: number; por_severidad: Record<string, number>; por_tipo: Record<string, number>; ultimo_evento_en: string | null }
+export type EstadoRutaNivel = "fluida" | "lenta" | "interrumpida";
+export interface EstadoRuta { id: string; codigo: string; nombre: string; categoria: string; estado: EstadoRutaNivel; eventos: string[]; velocidad_relativa: number }
 export interface Problema { title: string; detail: string; status: number; errores?: { campo: string; mensaje: string }[] }
 
 export const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
@@ -39,6 +41,7 @@ export const api = {
   resumen: () => pedir<Resumen>("/api/v1/resumen"),
   lugares: () => pedir<Lugar[]>("/api/v1/lugares"),
   corredores: () => pedir<GeoJSON.FeatureCollection>("/api/v1/corredores"),
+  estadoRutas: () => pedir<EstadoRuta[]>("/api/v1/rutas/estado"),
   reportar: (texto: string, lugar_id: string | null) =>
     pedir<EventoVial>("/api/v1/reportes", { method: "POST", body: JSON.stringify({ texto, lugar_id }) }),
   resolver: (id: string) => pedir<EventoVial>(`/api/v1/eventos/${encodeURIComponent(id)}/resolver`, { method: "POST" }),
@@ -52,6 +55,9 @@ export const SEVERIDAD_COLOR: Record<Severidad, string> = {
   alta: "#E8590C",
   critica: "#E02424",
 };
+
+export const ESTADO_RUTA_COLOR: Record<EstadoRutaNivel, string> = { fluida: "#2FB37A", lenta: "#F2B233", interrumpida: "#E02424" };
+export const ESTADO_RUTA_ETIQUETA: Record<EstadoRutaNivel, string> = { fluida: "Fluida", lenta: "Lenta", interrumpida: "Interrumpida" };
 
 export const TIPO_ETIQUETA: Record<TipoEvento, string> = {
   bloqueo: "Bloqueo",
