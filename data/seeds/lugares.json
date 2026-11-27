@@ -1,14 +1,216 @@
 [
-  {"id": "plaza-armas-puno", "nombre": "Plaza de Armas de Puno", "lat": -15.8402, "lon": -70.0219, "corredor_id": null, "alias": ["plaza de armas de puno", "centro de puno", "plaza de puno"]},
-  {"id": "terminal-terrestre-puno", "nombre": "Terminal Terrestre de Puno", "lat": -15.8317, "lon": -70.0186, "corredor_id": "corredor-pe3s", "alias": ["terminal", "terminal terrestre"]},
-  {"id": "puerto-muelle-puno", "nombre": "Puerto Muelle de Puno", "lat": -15.8349, "lon": -70.0151, "corredor_id": "lacustre-uros-taquile", "alias": ["muelle", "puerto", "uros", "lancha", "lago"]},
-  {"id": "unap-ciudad-universitaria", "nombre": "Ciudad Universitaria UNA-Puno (Av. Floral)", "lat": -15.8245, "lon": -70.0163, "corredor_id": null, "alias": ["unap", "universidad", "floral", "ciudad universitaria"]},
-  {"id": "ovalo-salcedo", "nombre": "Óvalo de Salcedo", "lat": -15.8803, "lon": -70.0135, "corredor_id": "corredor-sur-desaguadero", "alias": ["salcedo", "ovalo"]},
-  {"id": "paucarcolla", "nombre": "Paucarcolla (PE-3S)", "lat": -15.7436, "lon": -70.0561, "corredor_id": "corredor-pe3s", "alias": ["paucarcolla"]},
-  {"id": "caracoto", "nombre": "Caracoto (PE-3S)", "lat": -15.5664, "lon": -70.1021, "corredor_id": "corredor-pe3s", "alias": ["caracoto"]},
-  {"id": "puente-maravillas-juliaca", "nombre": "Puente Maravillas, Juliaca", "lat": -15.5137, "lon": -70.1170, "corredor_id": "corredor-pe3s", "alias": ["puente", "maravillas", "puente maravillas"]},
-  {"id": "plaza-armas-juliaca", "nombre": "Plaza de Armas de Juliaca", "lat": -15.4997, "lon": -70.1333, "corredor_id": "corredor-pe3s", "alias": ["juliaca", "plaza de juliaca"]},
-  {"id": "aeropuerto-juliaca", "nombre": "Aeropuerto Inca Manco Cápac (JUL)", "lat": -15.4671, "lon": -70.1582, "corredor_id": "corredor-pe3s", "alias": ["aeropuerto", "vuelo", "manco capac"]},
-  {"id": "desvio-sillustani", "nombre": "Desvío a Sillustani", "lat": -15.7270, "lon": -70.0700, "corredor_id": "corredor-sillustani", "alias": ["sillustani", "desvio"]},
-  {"id": "chucuito", "nombre": "Chucuito (PE-3S Sur)", "lat": -15.8946, "lon": -69.8906, "corredor_id": "corredor-sur-desaguadero", "alias": ["chucuito"]}
+ {
+  "id": "plaza-armas-puno",
+  "nombre": "Plaza de Armas de Puno",
+  "lat": -15.8402,
+  "lon": -70.0219,
+  "corredor_id": null,
+  "alias": [
+   "plaza de armas de puno",
+   "centro de puno",
+   "plaza de puno"
+  ]
+ },
+ {
+  "id": "terminal-terrestre-puno",
+  "nombre": "Terminal Terrestre de Puno",
+  "lat": -15.8317,
+  "lon": -70.0186,
+  "corredor_id": "corredor-pe3s",
+  "alias": [
+   "terminal",
+   "terminal terrestre"
+  ]
+ },
+ {
+  "id": "puerto-muelle-puno",
+  "nombre": "Puerto Muelle de Puno",
+  "lat": -15.8349,
+  "lon": -70.0151,
+  "corredor_id": "lacustre-uros-taquile",
+  "alias": [
+   "muelle",
+   "puerto",
+   "uros",
+   "lancha",
+   "lago"
+  ]
+ },
+ {
+  "id": "unap-ciudad-universitaria",
+  "nombre": "Ciudad Universitaria UNA-Puno (Av. Floral)",
+  "lat": -15.8245,
+  "lon": -70.0163,
+  "corredor_id": null,
+  "alias": [
+   "unap",
+   "universidad",
+   "floral",
+   "ciudad universitaria"
+  ]
+ },
+ {
+  "id": "ovalo-salcedo",
+  "nombre": "Óvalo de Salcedo",
+  "lat": -15.8803,
+  "lon": -70.0135,
+  "corredor_id": "corredor-sur-desaguadero",
+  "alias": [
+   "salcedo",
+   "ovalo"
+  ]
+ },
+ {
+  "id": "paucarcolla",
+  "nombre": "Paucarcolla (PE-3S)",
+  "lat": -15.7436,
+  "lon": -70.0561,
+  "corredor_id": "corredor-pe3s",
+  "alias": [
+   "paucarcolla"
+  ]
+ },
+ {
+  "id": "caracoto",
+  "nombre": "Caracoto (PE-3S)",
+  "lat": -15.5664,
+  "lon": -70.1021,
+  "corredor_id": "corredor-pe3s",
+  "alias": [
+   "caracoto"
+  ]
+ },
+ {
+  "id": "puente-maravillas-juliaca",
+  "nombre": "Puente Maravillas, Juliaca",
+  "lat": -15.5137,
+  "lon": -70.117,
+  "corredor_id": "corredor-pe3s",
+  "alias": [
+   "puente",
+   "maravillas",
+   "puente maravillas"
+  ]
+ },
+ {
+  "id": "plaza-armas-juliaca",
+  "nombre": "Plaza de Armas de Juliaca",
+  "lat": -15.4997,
+  "lon": -70.1333,
+  "corredor_id": "corredor-pe3s",
+  "alias": [
+   "juliaca",
+   "plaza de juliaca"
+  ]
+ },
+ {
+  "id": "aeropuerto-juliaca",
+  "nombre": "Aeropuerto Inca Manco Cápac (JUL)",
+  "lat": -15.4671,
+  "lon": -70.1582,
+  "corredor_id": "corredor-pe3s",
+  "alias": [
+   "aeropuerto",
+   "vuelo",
+   "manco capac"
+  ]
+ },
+ {
+  "id": "desvio-sillustani",
+  "nombre": "Desvío a Sillustani",
+  "lat": -15.727,
+  "lon": -70.07,
+  "corredor_id": "corredor-sillustani",
+  "alias": [
+   "sillustani",
+   "desvio"
+  ]
+ },
+ {
+  "id": "chucuito",
+  "nombre": "Chucuito (PE-3S Sur)",
+  "lat": -15.8946,
+  "lon": -69.8906,
+  "corredor_id": "corredor-sur-desaguadero",
+  "alias": [
+   "chucuito"
+  ]
+ },
+ {
+  "id": "mercado-central-puno",
+  "nombre": "Mercado Central de Puno",
+  "lat": -15.8416,
+  "lon": -70.0258,
+  "corredor_id": null,
+  "alias": [
+   "mercado central",
+   "mercado de puno"
+  ]
+ },
+ {
+  "id": "av-el-sol-parque-pino",
+  "nombre": "Av. El Sol – Parque Pino, Puno",
+  "lat": -15.844,
+  "lon": -70.0255,
+  "corredor_id": null,
+  "alias": [
+   "el sol",
+   "parque pino",
+   "av el sol"
+  ]
+ },
+ {
+  "id": "alto-puno",
+  "nombre": "Alto Puno (salida a Juliaca)",
+  "lat": -15.815,
+  "lon": -70.03,
+  "corredor_id": "corredor-pe3s",
+  "alias": [
+   "alto puno",
+   "salida a juliaca"
+  ]
+ },
+ {
+  "id": "mercado-tupac-amaru-juliaca",
+  "nombre": "Mercado Túpac Amaru, Juliaca",
+  "lat": -15.4935,
+  "lon": -70.1285,
+  "corredor_id": "juliaca-urbana-a",
+  "alias": [
+   "tupac amaru",
+   "mercado tupac"
+  ]
+ },
+ {
+  "id": "circunvalacion-juliaca",
+  "nombre": "Av. Circunvalación (salida a Puno), Juliaca",
+  "lat": -15.508,
+  "lon": -70.122,
+  "corredor_id": "juliaca-urbana-b",
+  "alias": [
+   "circunvalacion"
+  ]
+ },
+ {
+  "id": "salida-arequipa-juliaca",
+  "nombre": "Salida a Arequipa, Juliaca",
+  "lat": -15.489,
+  "lon": -70.148,
+  "corredor_id": "juliaca-urbana-b",
+  "alias": [
+   "salida a arequipa",
+   "arequipa"
+  ]
+ },
+ {
+  "id": "terminal-terrestre-juliaca",
+  "nombre": "Terminal Terrestre de Juliaca",
+  "lat": -15.489,
+  "lon": -70.125,
+  "corredor_id": "juliaca-urbana-a",
+  "alias": [
+   "terminal de juliaca",
+   "terminal juliaca"
+  ]
+ }
 ]

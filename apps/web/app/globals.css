@@ -213,3 +213,13 @@ button:active:not(:disabled) { transform: scale(0.97); }
   .tablero-datos { grid-column: 1 / -1; order: 3; justify-content: flex-start; }
   .dato { padding: 2px 18px; }
 }
+
+/* v3: selector de ciudad (control segmentado sobre el mapa) */
+.ciudades { position: absolute; top: 14px; left: 14px; z-index: 2; display: flex; padding: 3px; gap: 2px;
+  background: rgb(7 24 42 / 0.9); border: 1px solid var(--linea); border-radius: 10px; }
+.ciudades button { background: none; border: 0; border-radius: 7px; padding: 7px 14px; min-height: 36px; color: var(--niebla);
+  font: inherit; font-weight: 600; font-size: 0.9rem; cursor: pointer; transition: transform 160ms var(--ease-out), background-color 160ms ease; }
+.ciudades button[aria-pressed="true"] { background: var(--ocre); color: var(--noche); }
+.ciudades button:active { transform: scale(0.97); }
+.ciudades button:focus-visible { outline: 2px solid var(--nieve); outline-offset: 2px; }
+@media (hover: hover) and (pointer: fine) { .ciudades button[aria-pressed="false"]:hover { color: var(--nieve); } }

@@ -47,8 +47,14 @@ export function crearFlota(corredores: GeoJSON.FeatureCollection): Vehiculo[] {
 
 function puntoEn(v: Vehiculo, fraccion: number): [number, number] {
   const objetivo = fraccion * v.total;
-  let i = 1;
-  while (i < v.longitudes.length - 1 && v.longitudes[i] < objetivo) i++;
+  // Búsqueda binaria: las rutas ajustadas a las vías tienen cientos de vértices.
+  let lo = 1;
+  let hi = v.longitudes.length - 1;
+  while (lo < hi) {
+    const mid = (lo + hi) >> 1;
+    if (v.longitudes[mid] < objetivo) lo = mid + 1; else hi = mid;
+  }
+  const i = lo;
   const tramo = v.longitudes[i] - v.longitudes[i - 1] || 1;
   const t = (objetivo - v.longitudes[i - 1]) / tramo;
   const [x1, y1] = v.ruta[i - 1];

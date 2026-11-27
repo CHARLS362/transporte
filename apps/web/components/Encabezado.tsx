@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import type { Resumen } from "@/lib/api";
 
-interface Props { resumen: Resumen | null; conectado: boolean }
+interface Props { resumen: Resumen | null; conectado: boolean; ambito: string }
 
 function useHoraPuno() {
   const [hora, setHora] = useState("");
@@ -26,7 +26,7 @@ function Dato({ valor, etiqueta, tono }: { valor: number | string; etiqueta: str
   );
 }
 
-export default function Encabezado({ resumen, conectado }: Props) {
+export default function Encabezado({ resumen, conectado, ambito }: Props) {
   const hora = useHoraPuno();
   const sev = resumen?.por_severidad ?? {};
   const tipo = resumen?.por_tipo ?? {};
@@ -40,11 +40,11 @@ export default function Encabezado({ resumen, conectado }: Props) {
         <img src="/brand/logo.svg" alt="" width={36} height={36} />
         <div>
           <h1>AltiplanoFlow</h1>
-          <p>Centro de monitoreo vial · Región Puno</p>
+          <p>Centro de monitoreo vial de {ambito}</p>
         </div>
       </div>
 
-      <div className="tablero-datos" aria-label="Resumen del estado vial">
+      <div className="tablero-datos" aria-label={`Resumen del estado vial en ${ambito}`}>
         <Dato valor={v(resumen?.activos ?? 0)} etiqueta="Eventos activos" />
         <Dato valor={v(graves)} etiqueta="Graves" tono={graves > 0 ? "grave" : undefined} />
         <Dato valor={v(tipo.bloqueo ?? 0)} etiqueta="Bloqueos" />

@@ -87,3 +87,22 @@ def cargar_corredores(geojson_path: Path) -> dict:
     if not geojson_path.exists():
         return {"type": "FeatureCollection", "features": []}
     return json.loads(geojson_path.read_text(encoding="utf-8"))
+
+
+def cargar_capas_rutas(corredores_path: Path, seeds_dir: Path) -> dict:
+    """Corredores de referencia + capas de data/seeds/rutas_*.geojson.
+
+    Una feature con el mismo id reemplaza a la de referencia (p. ej. el trazo ajustado a las vías
+    por scripts/ajustar_rutas_osrm.py sustituye a la polilínea recta); las ids nuevas se agregan.
+    """
+    base = cargar_corredores(corredores_path)
+    posicion = {f.get("properties", {}).get("id"): i for i, f in enumerate(base["features"])}
+    for extra in sorted(seeds_dir.glob("rutas_*.geojson")):
+        for f in cargar_corredores(extra)["features"]:
+            fid = f.get("properties", {}).get("id")
+            if fid in posicion:
+                base["features"][posicion[fid]] = f
+            else:
+                posicion[fid] = len(base["features"])
+                base["features"].append(f)
+    return base

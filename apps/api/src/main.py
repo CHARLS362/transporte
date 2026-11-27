@@ -13,7 +13,7 @@ from .modules.eventos.application.use_cases import ServicioEventos
 from .modules.eventos.infrastructure.repositories import (
     EventoRepositoryMemoria,
     LugarRepositoryMemoria,
-    cargar_corredores,
+    cargar_capas_rutas,
     cargar_eventos,
     cargar_lugares,
 )
@@ -51,7 +51,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.state.lugares = lugares
     app.state.servicio_eventos = ServicioEventos(eventos, lugares)
     app.state.leer_alerta = LeerAlerta(tts)
-    app.state.corredores = cargar_corredores(s.corredores_path)
+    app.state.corredores = cargar_capas_rutas(s.corredores_path, s.seeds_dir)
     log.info("API lista: %d eventos seed, %d lugares, TTS=%s", len(eventos.listar()), len(lugares.listar()), tts.nombre)
 
     @app.get("/health", tags=["sistema"])

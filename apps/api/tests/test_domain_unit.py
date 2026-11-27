@@ -71,3 +71,24 @@ def test_dominio_no_importa_frameworks():
         contenido = archivo.read_text(encoding="utf-8")
         for prohibido in ("fastapi", "pydantic", "httpx", "sqlalchemy", "starlette"):
             assert f"import {prohibido}" not in contenido and f"from {prohibido}" not in contenido, archivo
+
+
+def test_estado_ruta_por_incidentes_cercanos():
+    from datetime import datetime
+
+    from src.modules.eventos.domain.entities import Estado, EventoVial, Fuente, Origen, Severidad, TipoEvento
+    from src.modules.eventos.domain.rutas import EstadoRuta, Ruta, distancia_a_trazo_m, evaluar_ruta
+
+    ruta = Ruta("r1", "R1", "Ruta 1", "urbano", ((-70.130, -15.500), (-70.120, -15.500)))
+    assert distancia_a_trazo_m(-70.125, -15.5009, ruta.trazo) < 110
+
+    def ev(id_, tipo, sev, lat):
+        return EventoVial(id=id_, tipo=tipo, severidad=sev, descripcion="x", lugar="y", lat=lat, lon=-70.125,
+                          corredor_id=None, fuente=Fuente.OPERADOR, confianza=0.9, estado=Estado.ACTIVO,
+                          origen=Origen.DEMOSTRACION, creado_en=datetime.now())
+
+    assert evaluar_ruta(ruta, []).estado is EstadoRuta.FLUIDA
+    assert evaluar_ruta(ruta, [ev("a", TipoEvento.OBRA, Severidad.MEDIA, -15.5005)]).estado is EstadoRuta.LENTA
+    assert evaluar_ruta(ruta, [ev("b", TipoEvento.BLOQUEO, Severidad.ALTA, -15.5005)]).estado is EstadoRuta.INTERRUMPIDA
+    lejos = evaluar_ruta(ruta, [ev("c", TipoEvento.BLOQUEO, Severidad.ALTA, -15.510)])
+    assert lejos.estado is EstadoRuta.FLUIDA and lejos.eventos == ()

@@ -77,3 +77,28 @@ def test_resumen_y_catalogos(client):
     assert client.get("/api/v1/resumen").json()["activos"] >= 8
     assert len(client.get("/api/v1/lugares").json()) >= 10
     assert client.get("/api/v1/corredores").json()["type"] == "FeatureCollection"
+
+
+def test_corredores_incluye_rutas_urbanas_juliaca(client):
+    r = client.get("/api/v1/corredores")
+    assert r.status_code == 200
+    ids = {f["properties"]["id"] for f in r.json()["features"]}
+    assert {"juliaca-urbana-a", "juliaca-urbana-b"} <= ids
+
+
+def test_rutas_viales_siguen_las_vias(client):
+    """Los corredores viales usan el trazo ajustado a OSM (cientos de vértices), no rectas entre hitos."""
+    feats = {f["properties"]["id"]: f for f in client.get("/api/v1/corredores").json()["features"]}
+    for rid in ("corredor-pe3s", "rtu-02", "juliaca-urbana-a"):
+        assert len(feats[rid]["geometry"]["coordinates"]) > 20
+        assert "OSM" in feats[rid]["properties"]["geometria"]
+    assert len([f for f in feats.values() if f["properties"]["id"] == "corredor-pe3s"]) == 1
+
+
+def test_estado_rutas_refleja_incidentes(client):
+    r = client.get("/api/v1/rutas/estado")
+    assert r.status_code == 200
+    estados = {x["id"]: x for x in r.json()}
+    assert "lacustre-uros-taquile" not in estados
+    assert estados["juliaca-urbana-b"]["estado"] in {"lenta", "interrumpida"}  # demo-013/014 sobre la ruta
+    assert r.json()[0]["estado"] != "fluida" or all(x["estado"] == "fluida" for x in r.json())

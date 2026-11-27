@@ -9,6 +9,7 @@ from fastapi import APIRouter, HTTPException, Request, Response
 from pydantic import BaseModel, ConfigDict, Field
 
 from ...voz.application.leer_alerta import LeerAlerta
+from ..application.estado_rutas import estado_de_rutas, rutas_desde_geojson
 from ..application.use_cases import EventoNoEncontradoError, ServicioEventos
 from ..domain.entities import EventoVial, Fuente
 
@@ -116,3 +117,22 @@ def lugares(request: Request) -> list[dict]:
 @router.get("/corredores")
 def corredores(request: Request) -> dict:
     return request.app.state.corredores
+
+
+class EstadoRutaOut(BaseModel):
+    id: str
+    codigo: str
+    nombre: str
+    categoria: str
+    estado: Literal["fluida", "lenta", "interrumpida"]
+    eventos: list[str]
+    velocidad_relativa: float
+
+
+@router.get("/rutas/estado", response_model=list[EstadoRutaOut])
+def estado_rutas(request: Request) -> list[EstadoRutaOut]:
+    """Estado de cada ruta según incidentes activos a menos de 120 m (urbano) o 400 m (interurbano)."""
+    rutas = rutas_desde_geojson(request.app.state.corredores)
+    return [EstadoRutaOut(id=e.ruta.id, codigo=e.ruta.codigo, nombre=e.ruta.nombre, categoria=e.ruta.categoria,
+                          estado=e.estado.value, eventos=list(e.eventos), velocidad_relativa=e.velocidad_relativa)
+            for e in estado_de_rutas(rutas, _servicio(request).listar(solo_activos=True))]

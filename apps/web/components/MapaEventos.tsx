@@ -7,6 +7,7 @@ import { SEVERIDAD_COLOR, type EventoVial } from "@/lib/api";
 import { crearFlota, posicionesFlota, type Vehiculo } from "@/lib/flota";
 import { iconoDataUrl } from "@/lib/iconos";
 import type { TipoEvento } from "@/lib/api";
+import { VISTAS, type Vista } from "@/lib/ciudades";
 
 const TIPOS: TipoEvento[] = ["bloqueo", "accidente", "granizo", "neblina", "helada", "obra", "congestion", "otro"];
 
@@ -27,6 +28,7 @@ interface Props {
   corredores: GeoJSON.FeatureCollection | null;
   seleccionado: string | null;
   vista3d: boolean;
+  vista: Vista;
   onSeleccionar: (id: string) => void;
   onFlota: (vehiculos: number) => void;
 }
@@ -60,11 +62,12 @@ function eventosGeoJSON(eventos: EventoVial[]): GeoJSON.FeatureCollection {
   };
 }
 
-export default function MapaEventos({ eventos, corredores, seleccionado, vista3d, onSeleccionar, onFlota }: Props) {
+export default function MapaEventos({ eventos, corredores, seleccionado, vista3d, vista, onSeleccionar, onFlota }: Props) {
   const contenedor = useRef<HTMLDivElement>(null);
   const mapa = useRef<MapaML | null>(null);
   const listo = useRef(false);
   const flota = useRef<Vehiculo[]>([]);
+  const vistaInicial = useRef(vista);
   const callbacks = useRef({ onSeleccionar, onFlota });
   callbacks.current = { onSeleccionar, onFlota };
 
@@ -114,7 +117,9 @@ export default function MapaEventos({ eventos, corredores, seleccionado, vista3d
       m.on("mouseleave", "eventos", () => (m.getCanvas().style.cursor = ""));
       listo.current = true;
       m.fire("datos-listos");
-      if (!reducirMovimiento) m.flyTo({ center: CENTRO, zoom: 9.4, pitch: 52, bearing: -18, duration: 3500, essential: true });
+      const v = VISTAS[vistaInicial.current];
+      if (!reducirMovimiento) m.flyTo({ center: v.centro, zoom: v.zoom, pitch: 52, bearing: -18, duration: 3500, essential: true });
+      else m.jumpTo({ center: v.centro, zoom: v.zoom });
     });
 
     // Bucle de animación (~15 fps): flota simulada y pulso de eventos graves.
@@ -161,10 +166,18 @@ export default function MapaEventos({ eventos, corredores, seleccionado, vista3d
     if (m && listo.current) m.easeTo({ pitch: vista3d ? 52 : 0, bearing: vista3d ? -18 : 0, duration: 900 });
   }, [vista3d]);
 
+  // Cambio de ciudad: vuelo de cámara a escala de calle (o regional para el corredor).
+  useEffect(() => {
+    const m = mapa.current;
+    if (!m || !listo.current) return;
+    const v = VISTAS[vista];
+    m.flyTo({ center: v.centro, zoom: v.zoom, speed: 1.4, essential: true });
+  }, [vista]);
+
   useEffect(() => {
     const e = eventos.find((x) => x.id === seleccionado);
-    if (e && mapa.current) mapa.current.flyTo({ center: [e.lon, e.lat], zoom: 12.5, speed: 1.2, essential: true });
+    if (e && mapa.current) mapa.current.flyTo({ center: [e.lon, e.lat], zoom: Math.max(14, mapa.current.getZoom()), speed: 1.2, essential: true });
   }, [seleccionado, eventos]);
 
-  return <div ref={contenedor} className="mapa" role="region" aria-label="Mapa 3D de eventos viales y flota de la Región Puno" />;
+  return <div ref={contenedor} className="mapa" role="region" aria-label={`Mapa 3D de eventos viales: ${VISTAS[vista].etiqueta}`} />;
 }

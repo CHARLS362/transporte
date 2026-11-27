@@ -4,48 +4,183 @@
   "title": "EventoVial",
   "description": "Evento vial verificado en la Región Puno. Contrato compartido entre apps/api y apps/web. Versión 1.0.",
   "type": "object",
-  "required": ["id", "tipo", "severidad", "descripcion", "lugar", "lat", "lon", "fuente", "confianza", "estado", "origen", "creado_en"],
+  "required": [
+    "id",
+    "tipo",
+    "severidad",
+    "descripcion",
+    "lugar",
+    "lat",
+    "lon",
+    "fuente",
+    "confianza",
+    "estado",
+    "origen",
+    "creado_en"
+  ],
   "additionalProperties": false,
   "properties": {
-    "id": { "type": "string", "description": "Identificador único (UUID v4 o id de seed)." },
-    "tipo": { "type": "string", "enum": ["bloqueo", "accidente", "granizo", "neblina", "helada", "obra", "congestion", "otro"] },
-    "severidad": { "type": "string", "enum": ["baja", "media", "alta", "critica"] },
-    "descripcion": { "type": "string", "minLength": 3, "maxLength": 500 },
-    "lugar": { "type": "string", "minLength": 2, "maxLength": 120 },
-    "lat": { "type": "number", "minimum": -17.5, "maximum": -13.0, "description": "EPSG:4326, dentro del bbox de la Región Puno." },
-    "lon": { "type": "number", "minimum": -71.2, "maximum": -68.8, "description": "EPSG:4326, dentro del bbox de la Región Puno." },
-    "corredor_id": { "type": ["string", "null"], "description": "id de feature en corredores_puno.geojson (ej. corredor-pe3s)." },
-    "fuente": { "type": "string", "enum": ["ciudadano", "operador", "camara", "clima"] },
-    "confianza": { "type": "number", "minimum": 0, "maximum": 1 },
-    "estado": { "type": "string", "enum": ["activo", "resuelto"] },
-    "origen": { "type": "string", "enum": ["demostracion", "real"], "description": "Todo dato de seed es 'demostracion'." },
-    "creado_en": { "type": "string", "format": "date-time" }
+    "id": {
+      "type": "string",
+      "description": "Identificador único (UUID v4 o id de seed)."
+    },
+    "tipo": {
+      "type": "string",
+      "enum": [
+        "bloqueo",
+        "accidente",
+        "granizo",
+        "neblina",
+        "helada",
+        "obra",
+        "congestion",
+        "otro"
+      ]
+    },
+    "severidad": {
+      "type": "string",
+      "enum": [
+        "baja",
+        "media",
+        "alta",
+        "critica"
+      ]
+    },
+    "descripcion": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 500
+    },
+    "lugar": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 120
+    },
+    "lat": {
+      "type": "number",
+      "minimum": -17.5,
+      "maximum": -13.0,
+      "description": "EPSG:4326, dentro del bbox de la Región Puno."
+    },
+    "lon": {
+      "type": "number",
+      "minimum": -71.2,
+      "maximum": -68.8,
+      "description": "EPSG:4326, dentro del bbox de la Región Puno."
+    },
+    "corredor_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "id de feature en corredores_puno.geojson (ej. corredor-pe3s)."
+    },
+    "fuente": {
+      "type": "string",
+      "enum": [
+        "ciudadano",
+        "operador",
+        "camara",
+        "clima"
+      ]
+    },
+    "confianza": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "estado": {
+      "type": "string",
+      "enum": [
+        "activo",
+        "resuelto"
+      ]
+    },
+    "origen": {
+      "type": "string",
+      "enum": [
+        "demostracion",
+        "real"
+      ],
+      "description": "Todo dato de seed es 'demostracion'."
+    },
+    "creado_en": {
+      "type": "string",
+      "format": "date-time"
+    }
   },
   "$defs": {
     "ReporteEntrada": {
       "title": "ReporteEntrada",
       "description": "Cuerpo de POST /api/v1/reportes.",
       "type": "object",
-      "required": ["texto"],
+      "required": [
+        "texto"
+      ],
       "additionalProperties": false,
       "properties": {
-        "texto": { "type": "string", "minLength": 5, "maxLength": 500 },
-        "lugar_id": { "type": ["string", "null"], "description": "id de data/seeds/lugares.json" },
-        "fuente": { "type": "string", "enum": ["ciudadano", "operador"], "default": "ciudadano" }
+        "texto": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 500
+        },
+        "lugar_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "id de data/seeds/lugares.json"
+        },
+        "fuente": {
+          "type": "string",
+          "enum": [
+            "ciudadano",
+            "operador"
+          ],
+          "default": "ciudadano"
+        }
       }
     },
     "Lugar": {
       "title": "Lugar",
       "description": "Elemento de data/seeds/lugares.json.",
       "type": "object",
-      "required": ["id", "nombre", "lat", "lon"],
+      "required": [
+        "id",
+        "nombre",
+        "lat",
+        "lon"
+      ],
       "properties": {
-        "id": { "type": "string" },
-        "nombre": { "type": "string" },
-        "lat": { "type": "number", "minimum": -17.5, "maximum": -13.0 },
-        "lon": { "type": "number", "minimum": -71.2, "maximum": -68.8 },
-        "corredor_id": { "type": ["string", "null"] },
-        "alias": { "type": "array", "items": { "type": "string" }, "description": "Palabras que lo identifican en un reporte de texto (minúsculas, sin tildes)." }
+        "id": {
+          "type": "string"
+        },
+        "nombre": {
+          "type": "string"
+        },
+        "lat": {
+          "type": "number",
+          "minimum": -17.5,
+          "maximum": -13.0
+        },
+        "lon": {
+          "type": "number",
+          "minimum": -71.2,
+          "maximum": -68.8
+        },
+        "corredor_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "alias": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Palabras que lo identifican en un reporte de texto (minúsculas, sin tildes)."
+        }
       }
     }
   },
@@ -58,6 +193,7 @@
     "GET /api/v1/eventos/{id}/alerta.mp3": "200 audio/mpeg | 204 (modo mock: la web usa speechSynthesis)",
     "GET /api/v1/resumen": "200 {activos, por_severidad, por_tipo, ultimo_evento_en}",
     "GET /api/v1/lugares": "200 Lugar[]",
-    "GET /api/v1/corredores": "200 GeoJSON FeatureCollection"
+    "GET /api/v1/corredores": "200 GeoJSON FeatureCollection (rutas ajustadas a vías OSM reemplazan por id a las de referencia)",
+    "GET /api/v1/rutas/estado": "200 [{id, codigo, nombre, categoria, estado: fluida|lenta|interrumpida, eventos[], velocidad_relativa}]"
   }
 }
