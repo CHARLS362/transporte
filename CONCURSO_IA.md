@@ -73,6 +73,8 @@ Todos los skills están versionados y estructurados en [`.agents/skills/`](.agen
 | C12 | 15:38 | `el mapeo de trafico de las rutas ... acorde a las vias ... no vayan por cualquier lado` | `scripts/ajustar_rutas_osrm.py`: rutas por la red vial OSM (OSRM), verificadas sobre teselas OSM (commit `7b4e744`). |
 | C13 | 15:45 | `que sea mas animado, que codex genere recursos ... 3d animado ... funcionalidades conectadas que resuelvan la problematica` | Codex (`gpt-6.1-sol`) generó 7 íconos POI; API de estado de rutas; mapa con relieve 3D, columnas por severidad, flujo animado y flota que frena en rutas afectadas. |
 | C14 | 15:50 | `mejora la interaccion ... que no se vea en color oscuro ... organizacion del frontend` | Tema claro; riel por prioridad: estado de rutas → incidentes → reporte plegable; tocar una ruta la encuadra en el mapa. |
+| C15 | 15:56 | `el mapa no se visualiza corrige el error` | Diagnóstico con Playwright MCP: terreno 3D dejaba la cámara bajo tierra (Puno ~3800 m); corregido (commit `8211154`). |
+| C16 | 16:05 | `la funcionalidad de la municipalidad es para que planifique y optimice rutas en caso de mantenimiento y se descongestione el tráfico` | Simulación de cierre: rutas que se cortan, desvíos sugeridos y programación del cierre. |
 
 ---
 

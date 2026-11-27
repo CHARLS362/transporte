@@ -102,3 +102,12 @@ def test_estado_rutas_refleja_incidentes(client):
     assert "lacustre-uros-taquile" not in estados
     assert estados["juliaca-urbana-b"]["estado"] in {"lenta", "interrumpida"}  # demo-013/014 sobre la ruta
     assert r.json()[0]["estado"] != "fluida" or all(x["estado"] == "fluida" for x in r.json())
+
+
+def test_planificar_cierre_mantenimiento(client):
+    r = client.get("/api/v1/planificacion/cierre", params={"lugar_id": "circunvalacion-juliaca"})
+    assert r.status_code == 200
+    d = r.json()
+    assert any(a["id"] == "juliaca-urbana-b" and a["despues"] == "interrumpida" for a in d["afectadas"])
+    assert all(x["id"] not in {a["id"] for a in d["afectadas"]} for x in d["alternas"])
+    assert client.get("/api/v1/planificacion/cierre", params={"lugar_id": "no-existe"}).status_code == 404

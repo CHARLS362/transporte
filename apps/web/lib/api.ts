@@ -23,6 +23,7 @@ export interface Lugar { id: string; nombre: string; lat: number; lon: number; c
 export interface Resumen { activos: number; por_severidad: Record<string, number>; por_tipo: Record<string, number>; ultimo_evento_en: string | null }
 export type EstadoRutaNivel = "fluida" | "lenta" | "interrumpida";
 export interface EstadoRuta { id: string; codigo: string; nombre: string; categoria: string; estado: EstadoRutaNivel; eventos: string[]; velocidad_relativa: number }
+export interface SimulacionCierre { lugar: { id: string; nombre: string }; afectadas: { id: string; codigo: string; nombre: string; antes: EstadoRutaNivel; despues: EstadoRutaNivel }[]; alternas: { id: string; codigo: string; nombre: string; estado: EstadoRutaNivel; distancia_m: number }[] }
 export interface Problema { title: string; detail: string; status: number; errores?: { campo: string; mensaje: string }[] }
 
 export const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
@@ -41,6 +42,7 @@ export const api = {
   resumen: () => pedir<Resumen>("/api/v1/resumen"),
   lugares: () => pedir<Lugar[]>("/api/v1/lugares"),
   corredores: () => pedir<GeoJSON.FeatureCollection>("/api/v1/corredores"),
+  simularCierre: (lugarId: string) => pedir<SimulacionCierre>(`/api/v1/planificacion/cierre?lugar_id=${encodeURIComponent(lugarId)}`),
   estadoRutas: () => pedir<EstadoRuta[]>("/api/v1/rutas/estado"),
   reportar: (texto: string, lugar_id: string | null) =>
     pedir<EventoVial>("/api/v1/reportes", { method: "POST", body: JSON.stringify({ texto, lugar_id }) }),

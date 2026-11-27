@@ -9,9 +9,9 @@ from fastapi import APIRouter, HTTPException, Request, Response
 from pydantic import BaseModel, ConfigDict, Field
 
 from ...voz.application.leer_alerta import LeerAlerta
-from ..application.estado_rutas import estado_de_rutas, rutas_desde_geojson
+from ..application.estado_rutas import estado_de_rutas, rutas_desde_geojson, simular_cierre
 from ..application.use_cases import EventoNoEncontradoError, ServicioEventos
-from ..domain.entities import EventoVial, Fuente
+from ..domain.entities import Estado, EventoVial, Fuente, Origen, Severidad, TipoEvento
 
 router = APIRouter(prefix="/api/v1", tags=["eventos"])
 
@@ -136,3 +136,18 @@ def estado_rutas(request: Request) -> list[EstadoRutaOut]:
     return [EstadoRutaOut(id=e.ruta.id, codigo=e.ruta.codigo, nombre=e.ruta.nombre, categoria=e.ruta.categoria,
                           estado=e.estado.value, eventos=list(e.eventos), velocidad_relativa=e.velocidad_relativa)
             for e in estado_de_rutas(rutas, _servicio(request).listar(solo_activos=True))]
+
+
+@router.get("/planificacion/cierre")
+def planificar_cierre(request: Request, lugar_id: str) -> dict:
+    """Simula cerrar un tramo por mantenimiento: rutas afectadas y rutas alternas cercanas (no modifica datos)."""
+    lugar = next((lg for lg in request.app.state.lugares.listar() if lg.id == lugar_id), None)
+    if lugar is None:
+        raise HTTPException(status_code=404, detail=f"Lugar '{lugar_id}' no existe")
+    cierre = EventoVial(id="simulacion-cierre", tipo=TipoEvento.OBRA, severidad=Severidad.CRITICA,
+                        descripcion="Cierre por mantenimiento (simulación)", lugar=lugar.nombre, lat=lugar.lat,
+                        lon=lugar.lon, corredor_id=lugar.corredor_id, fuente=Fuente.OPERADOR, confianza=1.0,
+                        estado=Estado.ACTIVO, origen=Origen.DEMOSTRACION, creado_en=datetime.now())
+    resultado = simular_cierre(rutas_desde_geojson(request.app.state.corredores),
+                               _servicio(request).listar(solo_activos=True), cierre)
+    return {"lugar": {"id": lugar.id, "nombre": lugar.nombre, "lat": lugar.lat, "lon": lugar.lon}, **resultado}

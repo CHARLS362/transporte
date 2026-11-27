@@ -6,6 +6,7 @@ import Encabezado from "@/components/Encabezado";
 import FormularioReporte from "@/components/FormularioReporte";
 import EstadoRutas from "@/components/EstadoRutas";
 import ListaEventos from "@/components/ListaEventos";
+import PlanificarCierre from "@/components/PlanificarCierre";
 import { AlertasConductor, SelectorRol, VeredictoAeropuerto } from "@/components/PanelesRol";
 import { api, ESTADO_RUTA_COLOR, ESTADO_RUTA_ETIQUETA, SEVERIDAD_COLOR, type EstadoRutaNivel, type Severidad } from "@/lib/api";
 import { useAlertaHablada, useEstadoVial } from "@/lib/hooks";
@@ -106,6 +107,8 @@ export default function Tablero() {
 
           {rol === "municipal" && (<>
             <EstadoRutas {...rutasProps} titulo={`Rutas en ${VISTAS[vista].etiqueta}`} />
+            <PlanificarCierre lugares={lugaresVista.length ? lugaresVista : lugares} onVerRuta={setRutaSeleccionada}
+              onProgramado={(id) => alReportar(id)} />
             <ListaEventos {...lista} eventos={eventos} onResolver={resolver} titulo={`Por atender en ${VISTAS[vista].etiqueta}`} />
             {reporte}
           </>)}
