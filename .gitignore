@@ -33,3 +33,7 @@ Thumbs.db
 *.avi
 *.pt
 *.onnx
+
+# Claude Code: copia local de .agents/skills (se regenera con scripts/sync-skills.ps1)
+.claude/skills/
+.claude/settings.local.json
