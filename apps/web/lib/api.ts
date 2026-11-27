@@ -47,10 +47,10 @@ export const api = {
 };
 
 export const SEVERIDAD_COLOR: Record<Severidad, string> = {
-  baja: "#15803D",
-  media: "#B45309",
-  alta: "#C2410C",
-  critica: "#B91C1C",
+  baja: "#0F8B7E",
+  media: "#C99A06",
+  alta: "#E8590C",
+  critica: "#E02424",
 };
 
 export const TIPO_ETIQUETA: Record<TipoEvento, string> = {

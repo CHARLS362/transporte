@@ -34,3 +34,6 @@ Registro cronológico de **cada acción** y **qué herramienta de IA** la realiz
 | 15:14 | skills CLI | `npx skills add emilkowalski/skills` (pedido por el usuario) | 20 skills instaladas en `.agents/skills/`. |
 | 15:15 | Claude Code | Commit `efc5832` del MVP | Subido. |
 | 15:16 | Claude Code + skill `emil-design-eng` | Revisión de movimiento: hover con `pointer: fine`, escalonado, movimiento reducido con fundido | Aplicado. |
+| 15:23 | Usuario | Revisión visual en Chrome: "diseño muy genérico" | Diagnóstico: severidades indistinguibles, corredores arcoíris, marcadores sin significado, tarjetas sobre ilustración. |
+| 15:24 | Codex CLI | Reintento para generar assets | **Falló** otra vez: `~/.codex/config.toml` usa `gpt-6.2-sol`, no disponible para la cuenta. No se modificó la config global del usuario. |
+| 15:25 | Claude Code | Rediseño v2: paleta de severidad distinguible, barra de mando con reloj PET, íconos de incidente dentro del mapa, corredores por categoría, HUD único, asset topográfico procedural (`topo.svg`) | `tsc` sin errores. |

@@ -45,12 +45,19 @@ export default function Tablero() {
         <div className="columna-mapa">
           <MapaEventos eventos={rol === "turista" ? eventosRuta : eventos} corredores={corredores} seleccionado={seleccionado}
             vista3d={vista3d} onSeleccionar={setSeleccionado} onFlota={setVehiculos} />
-          <p className="flota"><i style={{ background: "#eef4fa" }} />Flota simulada en ruta: <strong>{vehiculos}</strong></p>
-          <ul className="leyenda" aria-label="Leyenda de severidad">
-            {(Object.keys(SEVERIDAD_COLOR) as Severidad[]).map((s) => (
-              <li key={s}><i style={{ background: SEVERIDAD_COLOR[s] }} />{s}</li>
-            ))}
-          </ul>
+          <section className="hud" aria-label="Leyenda del mapa">
+            <p className="hud-flota"><span className="hud-vehiculo" aria-hidden="true" /><strong>{vehiculos}</strong> vehículos en ruta <em>(simulación)</em></p>
+            <ul className="hud-fila" aria-label="Severidad">
+              {(Object.keys(SEVERIDAD_COLOR) as Severidad[]).map((s) => (
+                <li key={s}><i style={{ background: SEVERIDAD_COLOR[s] }} />{s}</li>
+              ))}
+            </ul>
+            <ul className="hud-fila hud-corredores" aria-label="Corredores">
+              <li><b style={{ background: "#E0A43A" }} />Interprovincial PE-3S</li>
+              <li><b style={{ background: "#7FA6CC" }} />Urbano RTU</li>
+              <li><b className="punteado" />Lacustre</li>
+            </ul>
+          </section>
           <div className="camara">
             <button aria-pressed={vista3d} onClick={() => setVista3d(true)}>Vista 3D</button>
             <button aria-pressed={!vista3d} onClick={() => setVista3d(false)}>Vista plana</button>

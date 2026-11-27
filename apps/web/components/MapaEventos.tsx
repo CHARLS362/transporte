@@ -5,6 +5,22 @@ import "maplibre-gl/dist/maplibre-gl.css";
 import { useEffect, useRef } from "react";
 import { SEVERIDAD_COLOR, type EventoVial } from "@/lib/api";
 import { crearFlota, posicionesFlota, type Vehiculo } from "@/lib/flota";
+import { iconoDataUrl } from "@/lib/iconos";
+import type { TipoEvento } from "@/lib/api";
+
+const TIPOS: TipoEvento[] = ["bloqueo", "accidente", "granizo", "neblina", "helada", "obra", "congestion", "otro"];
+
+/** Corredores por categoría: el eje interprovincial manda; el resto acompaña en tonos fríos. */
+const COLOR_CORREDOR: maplibregl.ExpressionSpecification = ["match", ["get", "category"],
+  "interprovincial", "#E0A43A", "urbano", "#7FA6CC", "lacustre", "#38BDF8", "turistico", "#A3B4C8", "#7FA6CC"];
+
+function cargarIconos(m: MapaML) {
+  for (const tipo of TIPOS) {
+    const img = new Image(48, 48);
+    img.onload = () => { if (!m.hasImage(`ico-${tipo}`)) m.addImage(`ico-${tipo}`, img, { pixelRatio: 2 }); };
+    img.src = iconoDataUrl(tipo);
+  }
+}
 
 interface Props {
   eventos: EventoVial[];
@@ -39,7 +55,7 @@ function eventosGeoJSON(eventos: EventoVial[]): GeoJSON.FeatureCollection {
     features: eventos.map((e) => ({
       type: "Feature",
       geometry: { type: "Point", coordinates: [e.lon, e.lat] },
-      properties: { id: e.id, color: SEVERIDAD_COLOR[e.severidad], grave: e.severidad === "alta" || e.severidad === "critica" },
+      properties: { id: e.id, tipo: e.tipo, color: SEVERIDAD_COLOR[e.severidad], grave: e.severidad === "alta" || e.severidad === "critica" },
     })),
   };
 }
@@ -63,24 +79,34 @@ export default function MapaEventos({ eventos, corredores, seleccionado, vista3d
     m.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), "top-right");
 
     m.on("load", () => {
+      cargarIconos(m);
       m.addSource("corredores", { type: "geojson", data: VACIO });
-      m.addLayer({ id: "corredores-brillo", type: "line", source: "corredores", filter: ["==", ["geometry-type"], "LineString"],
-        paint: { "line-color": ["coalesce", ["get", "color"], "#5aa9ff"], "line-width": 10, "line-opacity": 0.18, "line-blur": 4 } });
+      m.addLayer({ id: "corredores-brillo", type: "line", source: "corredores",
+        filter: ["all", ["==", ["geometry-type"], "LineString"], ["==", ["get", "category"], "interprovincial"]],
+        paint: { "line-color": "#E0A43A", "line-width": 14, "line-opacity": 0.16, "line-blur": 6 } });
       m.addLayer({ id: "corredores", type: "line", source: "corredores", filter: ["==", ["geometry-type"], "LineString"],
         layout: { "line-cap": "round", "line-join": "round" },
-        paint: { "line-color": ["coalesce", ["get", "color"], "#5aa9ff"], "line-width": 3 } });
+        paint: {
+          "line-color": COLOR_CORREDOR,
+          "line-width": ["match", ["get", "category"], "interprovincial", 4, 2.2],
+          "line-opacity": ["match", ["get", "category"], "interprovincial", 1, 0.75],
+          "line-dasharray": ["match", ["get", "category"], "lacustre", ["literal", [1.5, 1.5]], "turistico", ["literal", [3, 2]], ["literal", [1, 0]]],
+        } });
 
       m.addSource("flota", { type: "geojson", data: VACIO });
       m.addLayer({ id: "flota", type: "circle", source: "flota",
-        paint: { "circle-radius": 4, "circle-color": ["get", "color"], "circle-stroke-color": "#eef4fa", "circle-stroke-width": 1.5 } });
+        paint: { "circle-radius": 3.2, "circle-color": "#F4F8FC", "circle-opacity": 0.95,
+          "circle-stroke-color": ["get", "color"], "circle-stroke-width": 2 } });
 
       m.addSource("eventos", { type: "geojson", data: VACIO });
       m.addLayer({ id: "eventos-pulso", type: "circle", source: "eventos", filter: ["==", ["get", "grave"], true],
-        paint: { "circle-radius": 14, "circle-color": ["get", "color"], "circle-opacity": 0.35 } });
+        paint: { "circle-radius": 16, "circle-color": ["get", "color"], "circle-opacity": 0.35 } });
       m.addLayer({ id: "eventos", type: "circle", source: "eventos",
-        paint: { "circle-radius": 9, "circle-color": ["get", "color"], "circle-stroke-color": "#ffffff", "circle-stroke-width": 3 } });
+        paint: { "circle-radius": 13, "circle-color": ["get", "color"], "circle-stroke-color": "#07182A", "circle-stroke-width": 2.5 } });
+      m.addLayer({ id: "eventos-icono", type: "symbol", source: "eventos",
+        layout: { "icon-image": ["concat", "ico-", ["get", "tipo"]], "icon-size": 0.62, "icon-allow-overlap": true, "icon-ignore-placement": true } });
 
-      m.on("click", "eventos", (ev) => {
+      m.on("click", "eventos-icono", (ev) => {
         const id = ev.features?.[0]?.properties?.id as string | undefined;
         if (id) callbacks.current.onSeleccionar(id);
       });
@@ -102,12 +128,13 @@ export default function MapaEventos({ eventos, corredores, seleccionado, vista3d
       const seg = (t - inicio) / 1000;
       (m.getSource("flota") as GeoJSONSource | undefined)?.setData(posicionesFlota(flota.current, seg));
       const fase = (seg % 1.6) / 1.6;
-      m.setPaintProperty("eventos-pulso", "circle-radius", 10 + fase * 22);
+      m.setPaintProperty("eventos-pulso", "circle-radius", 14 + fase * 22);
       m.setPaintProperty("eventos-pulso", "circle-opacity", 0.45 * (1 - fase));
     };
     if (!reducirMovimiento) raf = requestAnimationFrame(animar);
 
     mapa.current = m;
+    if (process.env.NODE_ENV !== "production") (window as unknown as { __mapa?: MapaML }).__mapa = m; // depuración local
     return () => { cancelAnimationFrame(raf); m.remove(); mapa.current = null; listo.current = false; };
   }, []);
 

@@ -170,3 +170,46 @@ button:active:not(:disabled) { transform: scale(0.97); }
   @media (hover: hover) and (pointer: fine) { .ejemplos button:hover, .camara button:hover { transform: none; } }
 }
 @keyframes fundido { from { opacity: 0; } to { opacity: 1; } }
+
+/* ===== Rediseño v2: barra de mando, HUD de mapa ===== */
+.encabezado { display: none; }
+.mando {
+  display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 32px;
+  padding: 10px 24px; min-height: 76px; border-bottom: 1px solid var(--linea);
+  background: url("/brand/topo.svg") right center / auto 100% no-repeat, linear-gradient(180deg, #0a2036 0%, var(--noche) 100%);
+}
+.mando .marca h1 { font-size: 1.25rem; font-weight: 800; letter-spacing: -0.015em; }
+.mando .marca p { margin: 0; color: var(--niebla); font-size: 0.85rem; }
+.tablero-datos { display: flex; justify-content: center; }
+.dato { display: flex; flex-direction: column; padding: 2px 26px; border-left: 1px solid var(--linea); }
+.dato:first-child { border-left: 0; }
+.dato-valor { font-size: 2rem; font-weight: 800; line-height: 1.05; font-variant-numeric: tabular-nums; }
+.dato-etiqueta { color: var(--niebla); font-size: 0.8rem; font-weight: 600; }
+.dato-grave .dato-valor { color: #ff6b5a; }
+.estado { display: flex; align-items: center; gap: 14px; }
+.reloj { font-size: 1.35rem; font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: 0.01em; }
+.reloj small { font-size: 0.7rem; color: var(--niebla); margin-left: 4px; font-weight: 600; }
+
+.flota, .leyenda { display: none; }
+.hud {
+  position: absolute; left: 16px; bottom: 16px; display: flex; flex-direction: column; gap: 8px;
+  padding: 12px 14px; background: rgb(7 24 42 / 0.88); border: 1px solid var(--linea); border-radius: 10px;
+  backdrop-filter: blur(8px); font-size: 0.82rem; max-width: 360px;
+}
+.hud p { margin: 0; }
+.hud-flota strong { font-size: 1rem; font-variant-numeric: tabular-nums; }
+.hud-flota em { color: var(--niebla); font-style: normal; }
+.hud-vehiculo { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: #f4f8fc; box-shadow: 0 0 0 2px #e0a43a; margin-right: 8px; vertical-align: 0; }
+.hud-fila { list-style: none; margin: 0; padding: 8px 0 0; display: flex; flex-wrap: wrap; gap: 6px 14px; border-top: 1px solid var(--linea); text-transform: capitalize; font-weight: 600; }
+.hud-fila i { display: inline-block; width: 11px; height: 11px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; }
+.hud-corredores { text-transform: none; color: var(--niebla); }
+.hud-corredores b { display: inline-block; width: 18px; height: 3px; border-radius: 2px; margin-right: 6px; vertical-align: 3px; }
+.hud-corredores b.punteado { background: repeating-linear-gradient(90deg, #38bdf8 0 4px, transparent 4px 7px); }
+.camara button { min-height: 38px; }
+.primario:disabled { opacity: 1; background: #2a3a4c; color: #7f95ab; }
+
+@media (max-width: 1100px) {
+  .mando { grid-template-columns: 1fr auto; }
+  .tablero-datos { grid-column: 1 / -1; order: 3; justify-content: flex-start; }
+  .dato { padding: 2px 18px; }
+}
