@@ -1,125 +1,123 @@
-# Plan 2: Arquitectura Técnica Integral (IA + Tiempo Real + Offline-First)
+# Plan 2: Arquitectura Técnica Mejorada (Híbrida Hexagonal + Multi-Agente + Offline-First)
 
 > [!NOTE]
-> Esta arquitectura está diseñada bajo el principio **"Hackathon-Ready, Production-Scalable"**: permite desplegar un MVP funcional en horas usando contenedores ligeros, pero sus límites entre capas permiten escalar a nivel regional (Puno, Juliaca y provincias) sin reescribir el núcleo.
+> **Mejora arquitectónica clave:** Se evoluciona el diseño inicial de 48h hacia una **Arquitectura Híbrida Hexagonal ("Zero-Friction Demo, Production-Scalable")**. Cada dependencia pesada externa (PostGIS, Redis, Gemini, YOLO11, Open-Meteo) queda detrás de un **Puerto de Dominio (`Protocol`)** con dos adaptadores intercambiables por variable de entorno: uno **resiliente local/offline** para garantizar 0 fallas en el concurso, y otro **productivo regional** listo para escalar sin reescribir lógica de negocio.
 
 ---
 
-## 1. Diagrama de Arquitectura General
+## 1. Diagrama de Arquitectura del Sistema
 
 ```mermaid
 flowchart TB
-    subgraph Clients["1. Canales y Clientes (Omnicanal + Offline-First)"]
-        MuniWeb["Dashboard Municipal\n(Next.js + MapLibre GL)"]
-        PWA["App PWA Pasajero / Conductor / Turista\n(Acceso QR sin registro + Service Worker)"]
-        Bot["Bot WhatsApp / Telegram\n(Voz y Texto: ES / QU / AY / EN)"]
+    subgraph Clients["1. Canales Omnicanal (Offline-First PWA)"]
+        MuniWeb["Portal Municipal\n(Centro de Comando Dark + MapLibre)"]
+        PassPWA["Portal Pasajero / UNAP\n(PWA WCAG AAA + ES/QU/AY + IndexedDB)"]
+        DriverPWA["Portal Conductor\n(Copiloto Manos Libres + Voz)"]
+        TouristQR["Portal Turista QR\n(Sin login TOURIST_GUEST + EN/ES/PT/FR)"]
     end
 
-    subgraph Edge["2. Ingesta de Datos y Sensores"]
-        CCTV["Cámaras CCTV / Video\n(RTSP / MP4)"]
-        GPS["Telemetría GPS\n(Unidades + Crowdsourcing)"]
-        ExtAPI["APIs Externas\n(Clima SENAMHI/Open-Meteo, OSM)"]
+    subgraph Edge["2. Ingesta, Sensores y APIs Externas"]
+        CCTV["Cámaras CCTV / Frames\n(RTSP / Upload)"]
+        Crowd["Crowdsourcing Anónimo\n(Reportes + GPS rotativo)"]
+        Weather["Clima Altiplano\n(Open-Meteo / Caché)"]
     end
 
-    subgraph Gateway["3. API Gateway & Tiempo Real"]
-        API["FastAPI Backend\n(REST + WebSockets + SSE)"]
+    subgraph Gateway["3. API Gateway & Tiempo Real (FastAPI)"]
+        REST["REST API v1\n(Contratos OpenAPI + RFC 7807)"]
+        WS["WebSocket Hub (/ws/live)\n(Ciclo Cerrado en Tiempo Real)"]
     end
 
-    subgraph AI["4. Capa de Inteligencia Artificial"]
-        Vision["Motor de Visión\n(YOLO11 + ALPR)"]
-        Predict["Motor Predictivo\n(ETA, Congestión, Demanda)"]
-        Agent["Orquestador de Agentes IA\n(Gemini API + Tool Calling + RAG)"]
+    subgraph Orchestration["4. Capa de Orquestación Multi-Agente IA"]
+        Supervisor["Supervisor / Intent & Lang Router\n(ES / QU / AY / EN / PT / FR)"]
+        A1["RouteAdvisor\nAgent"]
+        A2["IncidentTriage\nAgent"]
+        A3["MunicipalAnalyst\nAgent (RAG)"]
+        A4["DriverCopilot\nAgent"]
+        A5["TouristConcierge\nAgent"]
+        Guard["Guardrails & Anti-Alucinación\n(Solo datos vía Tools + Ley 29733)"]
     end
 
-    subgraph Data["5. Capa de Datos y Eventos"]
-        PG["PostgreSQL + PostGIS + pgvector\n(Geoespacial + Transaccional + RAG)"]
-        Redis["Redis\n(Pub/Sub Tiempo Real + Caché + Streams)"]
-        Storage["Object Storage (S3 / MinIO)\n(Evidencias, Frames, Audio)"]
+    subgraph Ports["5. Puertos de Infraestructura (Adaptadores Duales)"]
+        Repo["GeoRepository\n(InMemory/SQLite ↔ PostGIS + pgvector)"]
+        Broker["EventBroker\n(InMemory Hub ↔ Redis Pub/Sub)"]
+        LLM["LLMProvider\n(Deterministic Mock ↔ Gemini API)"]
+        Vision["VisionAnalyzer\n(Frame Mock ↔ YOLO11 Edge)"]
     end
 
-    Clients <--> API
-    Edge --> API
-    API <--> AI
-    API <--> Data
-    AI <--> Data
+    Clients <--> REST
+    Clients <--> WS
+    Edge --> REST
+    REST <--> Supervisor
+    Supervisor --> A1 & A2 & A3 & A4 & A5
+    A1 & A2 & A3 & A4 & A5 --> Guard
+    Guard <--> Ports
+    REST <--> Ports
+    WS <--> Broker
 ```
 
 ---
 
-## 2. Flujo de Ciclo Cerrado en Tiempo Real (Caso de Uso Estrella)
+## 2. Flujo de Ciclo Cerrado en Tiempo Real (4 Actores Conectados)
 
-Ejemplo: Un conductor o pasajero reporta por voz un bloqueo/granizada en la carretera Puno–Juliaca, y el sistema actualiza al instante a la Municipalidad y a todos los conductores en ruta.
+Un único evento —por ejemplo, una granizada o bloqueo en Paucarcolla (`PE-3S`) reportado en **Quechua** o **Español**, o una denuncia de recorte de ruta en **UNAP**— actualiza automáticamente a los **4 actores**:
 
 ```mermaid
 sequenceDiagram
     actor User as Pasajero / Conductor
-    participant Bot as PWA / WhatsApp
-    participant API as Backend (FastAPI)
-    participant AI as Agente IA (Gemini)
-    participant DB as PostGIS + Redis
+    participant PWA as PWA Offline-First
+    participant API as FastAPI Gateway
+    participant Sup as Supervisor Multi-Agente
+    participant Triage as IncidentTriageAgent
+    participant Bus as EventBus (WS / Redis)
     participant Muni as Dashboard Municipal
+    participant Tour as Portal Turista QR
 
-    User->>Bot: Envía audio (ES/QU/AY): "Hay granizada fuerte en Paucarcolla"
-    Bot->>API: POST /api/v1/incidents/voice (audio + lat/lng)
-    API->>AI: Transcripción, extracción estructurada y severidad
-    AI-->>API: JSON {tipo: "CLIMA_GRANIZO", severidad: "ALTA", tramo: "PE-3S"}
-    API->>DB: Guarda geometría en PostGIS + publica evento en Redis Pub/Sub
-    DB-->>Muni: WebSocket push: Alerta roja en mapa municipal + desvío sugerido
-    API-->>Bot: Respuesta en voz/texto en el idioma del usuario + ruta segura
+    User->>PWA: Reporte voz/texto (ES/QU/AY): "Chikchi fuerte en Paucarcolla PE-3S"
+    PWA->>API: POST /api/v1/incidents/voice (o encola en IndexedDB si offline)
+    API->>Sup: Clasifica idioma (QU/ES) e intención -> delega a IncidentTriageAgent
+    Sup->>Triage: Valida bbox Puno, calcula severidad y confianza anti-spam
+    Triage-->>API: Incident persistido + evento estructurado
+    API->>Bus: Publica evento "incident.created"
+    Bus-->>Muni: Alerta roja en mapa MapLibre + sugerencia de desvío
+    Bus-->>Tour: Activa Escudo Aeropuerto Juliaca (recomienda +30 min de salida)
+    API-->>PWA: Respuesta hablada/escrita en idioma del usuario + ruta segura
 ```
 
 ---
 
-## 3. Desglose por Capas y Stack Recomendado
+## 3. Matriz de Adaptadores Duales (Concurso vs. Producción)
 
-### A. Capa de Clientes (Frontend y Omnicanal)
-- **Dashboard Municipal:** `Next.js 15` (App Router) + `TypeScript` + `Tailwind CSS` + **MapLibre GL JS** (open-source, sin costos prohibitivos de Google Maps) + **Deck.gl** para mapas de calor y flujos en tiempo real.
-- **App Pasajero & Conductor:** **PWA (Progressive Web App)** con `Service Workers` + `IndexedDB` para modo **Offline-First** (cachea mapas base de Puno/Juliaca, rutas de combis y encola reportes si se pierde la señal 3G/4G).
-- **Canal Cero-Fricción:** Integración de webhook para **WhatsApp Business / Telegram** (clave para adopción masiva en Puno).
-
-### B. Capa de Backend y Tiempo Real
-- **Framework:** **FastAPI (Python 3.12+)** — ideal porque unifica el backend web de alto rendimiento (async) con el ecosistema nativo de IA, visión por computadora y análisis geoespacial.
-- **Tiempo Real:** WebSockets / Server-Sent Events (SSE) respaldados por **Redis Pub/Sub** para empujar posiciones de vehículos, alertas de congestión e incidentes sin recargar el navegador.
-- **Ruteo Vial Real:** **OSRM** o **Valhalla** (sobre datos de OpenStreetMap de la Región Puno) para calcular rutas vehiculares y peatonales penalizando dinámicamente tramos bloqueados o congestionados.
-
-### C. Capa de Inteligencia Artificial (3 Motores Especializados)
-1. **Motor de Visión Computacional (`vision-service`):**
-   - **Modelo:** `YOLO11n` / `YOLOv8n` (rápido incluso en CPU o GPU modesta durante la hackatón).
-   - **Funciones:** Conteo y clasificación vehicular (`car`, `bus`, `truck`, `motorcycle`), estimación de densidad por carril y detección de incidentes/vehículos detenidos en zona rígida.
-   - **Privacidad por Diseño:** Difuminado automático de rostros y placas antes de almacenar evidencia visual.
-2. **Motor Predictivo (`ml-service`):**
-   - **ETA y Congestión:** `LightGBM` / `XGBoost` entrenado con características temporales (hora, día de feria, festividad), climáticas (lluvia/granizo) y velocidad reciente del tramo.
-   - **Fusión de Confianza (Anti-Spam):** Scoring bayesiano simple que valida reportes ciudadanos cruzándolos con reportes cercanos, velocidad GPS y datos de clima.
-3. **Orquestador Agéntico Multimodal (`ai-agent-service`):**
-   - **Modelo:** **Gemini API** (`google-genai` SDK) aprovechando comprensión nativa de **audio, imagen y texto** y **Function Calling (Tools)**.
-   - **Herramientas (Tools) del Agente:** `buscar_rutas_puno()`, `consultar_clima_tramo()`, `reportar_incidente()`, `consultar_ordenanza_municipal()`, `simular_desvio()`, `calcular_tarifa_justa()`, `consultar_salidas_muelle()`, `verificar_operador_turistico()`.
-   - **Multilingüismo:** Prompts de sistema y glosario regional validado para **Español Andino, Quechua Collao, Aimara** e idiomas turísticos (**Inglés, Portugués, Francés**).
-
-### D. Capa de Datos (Geoespacial + Vectorial + Tiempo Real)
-- **PostgreSQL 16** con dos extensiones clave (un solo motor, menos complejidad operativa):
-  - **PostGIS:** Almacena rutas de transporte público (`LINESTRING`), paraderos (`POINT`), zonas rígidas/mercados (`POLYGON`) y consultas espaciales rápidas (`ST_DWithin`, `ST_Intersects`).
-  - **pgvector:** Almacena embeddings de ordenanzas municipales, reglamentos del MTC y guías de transporte para RAG del copiloto municipal.
-- **Redis 7:** Caché de última ubicación de vehículos (con TTL), colas de eventos (`Redis Streams`) y difusión `Pub/Sub` hacia WebSockets.
+| Puerto (`Protocol`) | Modo Concurso / Offline (`.env` por defecto) | Modo Producción Regional (Puno / Juliaca) | Variable de Control |
+| :--- | :--- | :--- | :--- |
+| **`GeoRepository`** | Semillas GeoJSON validadas (`data/seeds/`) + repositorio en memoria/SQLite con cálculo geodésico `EPSG:4326` / `UTM 19S`. | PostgreSQL 16 + **PostGIS** (índices `GIST`, `ST_DWithin`, `ST_SimplifyPreserveTopology`) + **pgvector**. | `STORAGE_BACKEND=memory\|postgis` |
+| **`RealtimeBroker`** | `RealtimeEventBus` async en memoria con broadcast WebSocket `/ws/live`. | **Redis 7 Pub/Sub + Streams** para múltiples réplicas de API. | `REALTIME_BROKER=inmemory\|redis` |
+| **`LLMProvider`** | `DeterministicPunoAgent` con Tool Calling real, RAG léxico sobre ordenanzas y glosario validado `ES/QU/AY/EN/PT/FR` (0% alucinación, latencia <20ms). | **Gemini API (`google-genai`)** con Function Calling estricto y embeddings `pgvector`. | `AI_PROVIDER=mock\|gemini` |
+| **`VisionAnalyzer`** | Analizador determinístico de frames/cámaras críticas de Puno/Juliaca con cálculo real de Índice de Congestión (0–100) y anonimización. | **YOLO11n / ALPR** en servidores Edge (Jetson) conectados a CCTV municipal RTSP. | `VISION_PROVIDER=mock\|yolo` |
+| **`WeatherProvider`** | Perfil climático realista del Altiplano cacheado por corredor (Puno, Paucarcolla, Juliaca, Lago Titicaca). | **Open-Meteo API** en vivo (sin API key paga) + integración SENAMHI. | `WEATHER_PROVIDER=cached\|openmeteo` |
 
 ---
 
-## 4. Seguridad, Privacidad y Cumplimiento Legal (Perú)
+## 4. Stack Tecnológico Optimizado
 
-> [!WARNING]
-> En proyectos públicos/municipales en Perú, ignorar la privacidad de datos resta puntos técnicos ante jurados exigentes.
+### A. Frontend (`apps/web`)
+* **Framework:** `Next.js` (App Router) + `TypeScript` (`"strict": true`) + `Tailwind CSS`.
+* **Mapas:** **MapLibre GL JS** sobre estilos vectoriales abiertos (OSM/Carto/MapLibre), actualizando capas en vivo vía `source.setData()` sin provocar re-renders innecesarios en React.
+* **Offline-First PWA:** `manifest.json`, `Service Worker` para cachear app shell y rutas base, e **`IndexedDB`** para cola de reportes cuando se pierde señal 3G/4G en el Altiplano.
+* **Voz Accesible:** Web Speech API (reconocimiento y síntesis de voz del navegador para modo manos libres del conductor y consultas del pasajero).
 
-- **Ley N° 29733 (Protección de Datos Personales):** Los datos de crowdsourcing de pasajeros y conductores se transmiten con IDs rotativos anónimos; nunca se almacena el historial personal de ubicación vinculado al DNI.
-- **Anonimización en Edge/Visión:** Las cámaras procesan métricas agregadas (conteo y velocidad); solo se retienen frames con difuminado de rostros ante incidentes de seguridad.
-- **Autenticación y Roles (RBAC):** JWT con roles diferenciados: `MUNICIPAL_ADMIN`, `TRAFFIC_OPERATOR`, `INSPECTOR`, `DRIVER`, `PASSENGER`, y modo invitado sin registro (`TOURIST_GUEST`) accesible vía QR en Aeropuerto, Terminal y Puerto Muelle.
-- **Rate Limiting & Validación:** Protección contra spam de reportes falsos en endpoints públicos mediante límites por IP/dispositivo y validación cruzada por IA.
+### B. Backend (`apps/api`)
+* **Framework:** **FastAPI (Python 3.12)** con `Pydantic v2`, `Pydantic Settings`, middleware de logging estructurado JSON con `X-Correlation-ID` y manejador global **RFC 7807 (`application/problem+json`)**.
+* **Contratos Compartidos:** Esquema OpenAPI exportado automáticamente a `packages/contracts/openapi.json` para garantizar alineación estricta Backend ↔ Frontend.
 
 ---
 
-## 5. Estrategia de Despliegue: Hackatón vs. Producción
+## 5. Seguridad, Privacidad y Cumplimiento Normativo (Perú)
 
-| Aspecto | Modo Hackatón (48h) | Modo Producción Regional (Municipalidad) |
-| :--- | :--- | :--- |
-| **Infraestructura** | `Docker Compose` local o 1 VM + Vercel (Frontend) + Supabase/Neon (PostGIS) | Kubernetes (GKE/Cloud Run) + Cloud SQL (PostGIS) + Memorystore (Redis) |
-| **Visión IA** | Procesamiento de videos grabados de Puno/Juliaca + webcam en vivo | Edge devices (Jetson Nano/Orin) junto a cámaras municipales |
-| **Observabilidad** | Logs estructurados JSON + endpoint `/health` | OpenTelemetry + Prometheus + Grafana + alertas PagerDuty |
-| **Costo Estimado** | \$0 – \$10 USD (capas gratuitas + créditos) | Escalable por uso; bajo costo usando OSM/MapLibre y modelos ligeros |
+1. **Ley N° 29733 (Protección de Datos Personales):**
+   - Telemetría ciudadana y reportes con identificadores rotativos anónimos (nunca vinculados al DNI).
+   - El módulo de visión solo almacena métricas agregadas (`autos`, `combis`, `mototaxis`, `camiones`, `congestion_index`) y exige bandera de anonimización (`faces_blurred: true`, `plates_anonymized: true`).
+2. **Control de Acceso por Roles (RBAC) + Modo Turista Sin Fricción:**
+   - Roles diferenciados: `MUNICIPAL_ADMIN`, `TRAFFIC_OPERATOR`, `INSPECTOR`, `DRIVER`, `PASSENGER` y `TOURIST_GUEST` (acceso directo vía QR sin registro).
+3. **Validación Geoespacial y Anti-Spam:**
+   - Toda coordenada entrante se valida contra el bounding box oficial de la Región Puno (`lat: -17.3 a -13.0`, `lng: -71.2 a -68.8`); coordenadas fuera de rango devuelven error `422` RFC 7807.
+   - Scoring de confianza para reportes ciudadanos basado en corroboración espacial, severidad y tasa límite por origen.

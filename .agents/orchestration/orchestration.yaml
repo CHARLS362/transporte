@@ -1,0 +1,112 @@
+version: "1.0"
+project: "AltiplanoFlow AI — Transporte en la Región Puno"
+compliance:
+  contest_commit_window: "13:45-16:15 PET"
+  mandatory_log_file: "CONCURSO_IA.md"
+  privacy_law: "Ley N° 29733 (Perú)"
+  error_standard: "RFC 7807 (application/problem+json)"
+
+skills_registry:
+  tier_1_core:
+    - id: puno-geo-domain
+      priority: P0
+      path: .agents/skills/puno-geo-domain/SKILL.md
+      validator: .agents/skills/puno-geo-domain/scripts/validate_geojson.py
+    - id: clean-fastapi-module
+      priority: P0
+      path: .agents/skills/clean-fastapi-module/SKILL.md
+    - id: maplibre-command-ui
+      priority: P0
+      path: .agents/skills/maplibre-command-ui/SKILL.md
+  tier_2_ai_product:
+    - id: agent-orchestration
+      priority: P1
+      path: .agents/skills/agent-orchestration/SKILL.md
+    - id: tourist-concierge-fair-fare
+      priority: P1
+      path: .agents/skills/tourist-concierge-fair-fare/SKILL.md
+    - id: multilingual-agent-eval
+      priority: P1
+      path: .agents/skills/multilingual-agent-eval/SKILL.md
+    - id: ai-vision-pipeline
+      priority: P1
+      path: .agents/skills/ai-vision-pipeline/SKILL.md
+  tier_3_quality_demo:
+    - id: hackathon-demo-readiness
+      priority: P2
+      path: .agents/skills/hackathon-demo-readiness/SKILL.md
+
+build_time_orchestration:
+  strategy: "staged_pipeline_with_parallel_slices"
+  stages:
+    - stage: 1_geo_and_seeds
+      agent: geo-architect
+      skills: [puno-geo-domain]
+      owns: ["data/seeds/**", ".agents/skills/puno-geo-domain/**"]
+      gate: "python3 .agents/skills/puno-geo-domain/scripts/validate_geojson.py"
+    - stage: 2_backend_core_and_contracts
+      agent: backend-engineer
+      depends_on: [1_geo_and_seeds]
+      skills: [clean-fastapi-module, puno-geo-domain, agent-orchestration, ai-vision-pipeline]
+      owns: ["apps/api/src/**", "packages/contracts/**"]
+      gate: "pytest apps/api/tests/test_domain_unit.py apps/api/tests/test_api_contracts.py"
+    - stage: 3_frontend_portals_pwa
+      agent: frontend-engineer
+      depends_on: [2_backend_core_and_contracts]
+      skills: [maplibre-command-ui, puno-geo-domain, tourist-concierge-fair-fare]
+      owns: ["apps/web/**"]
+      gate: "npm --prefix apps/web run typecheck && npm --prefix apps/web run build"
+    - stage: 4_evals_and_contest_audit
+      agent: qa-eval-guardian
+      depends_on: [2_backend_core_and_contracts, 3_frontend_portals_pwa]
+      skills: [multilingual-agent-eval, hackathon-demo-readiness]
+      owns: ["apps/api/tests/test_multilingual_evals.py", "CONCURSO_IA.md"]
+      gate: "pytest apps/api/tests/ && verify CONCURSO_IA.md updated before 16:15"
+
+runtime_orchestration:
+  pattern: "supervisor_router_with_tool_calling"
+  supported_languages: ["es", "qu", "ay", "en", "pt", "fr"]
+  circuit_breaker:
+    primary_provider: "gemini"
+    timeout_ms: 3000
+    fallback_provider: "deterministic_puno_agent"
+  guardrails:
+    - "strict_bbox_validation_puno"
+    - "no_hallucinated_fares_plates_or_schedules"
+    - "human_in_the_loop_for_official_municipal_detours"
+    - "anonymize_pii_before_external_llm_calls"
+  supervisor:
+    id: supervisor-router
+    responsibilities:
+      - "Detect user role (municipal, passenger, driver, tourist)"
+      - "Detect language (es, qu, ay, en, pt, fr)"
+      - "Classify intent and dispatch to exactly one specialized agent"
+      - "Attach audit metadata (agent_used, tools_called, provider_mode)"
+  agents:
+    - id: route-advisor-agent
+      roles: ["passenger", "tourist"]
+      skills: [puno-geo-domain, multilingual-agent-eval]
+      tools: ["buscar_rutas_rtu", "consultar_paraderos_cercanos", "calcular_ruta_anti_soroche"]
+      max_latency_ms: 800
+    - id: incident-triage-agent
+      roles: ["passenger", "driver", "municipal"]
+      skills: [puno-geo-domain, multilingual-agent-eval]
+      tools: ["reportar_incidente", "evaluar_confianza_antispam", "publicar_alerta_realtime"]
+      emits_events: ["incident.created", "airport.shield.updated"]
+      max_latency_ms: 900
+    - id: municipal-analyst-agent
+      roles: ["municipal"]
+      skills: [clean-fastapi-module, ai-vision-pipeline, puno-geo-domain]
+      tools: ["consultar_kpis_municipales", "consultar_ordenanza_rag", "simular_desvio_vial", "analizar_camara_cctv"]
+      human_in_the_loop_actions: ["publicar_desvio_oficial"]
+      max_latency_ms: 1500
+    - id: driver-copilot-agent
+      roles: ["driver"]
+      skills: [puno-geo-domain, multilingual-agent-eval]
+      tools: ["consultar_clima_corredor", "consultar_zonas_rigidas", "consultar_cocheras_y_demanda"]
+      max_latency_ms: 600
+    - id: tourist-concierge-agent
+      roles: ["tourist"]
+      skills: [tourist-concierge-fair-fare, puno-geo-domain, multilingual-agent-eval]
+      tools: ["calcular_tarifa_justa", "verificar_operador_formal", "consultar_salidas_muelle", "evaluar_escudo_aeropuerto"]
+      max_latency_ms: 800

@@ -1,0 +1,218 @@
+{
+  "type": "FeatureCollection",
+  "name": "corredores_puno",
+  "crs": {
+    "type": "name",
+    "properties": {
+      "name": "EPSG:4326"
+    }
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "corredor-pe3s",
+        "code": "PE-3S",
+        "name": "Corredor Crítico Puno - Paucarcolla - Caracoto - Juliaca - Aeropuerto",
+        "category": "interprovincial",
+        "color": "#EF4444",
+        "length_km": 44.2
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-70.0219, -15.8402],
+          [-70.0252, -15.8255],
+          [-70.0320, -15.8050],
+          [-70.0561, -15.7436],
+          [-70.1021, -15.5664],
+          [-70.1333, -15.4997],
+          [-70.1582, -15.4671]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "rtu-02",
+        "code": "RTU-02",
+        "name": "Línea RTU-02: Alto Puno - UNAP - Centro - Villa del Lago",
+        "operator": "Emp. Transportes Cristo Morado S.A.",
+        "category": "urbano",
+        "color": "#0284C7",
+        "fare_pen": 1.0,
+        "student_fare_pen": 0.5
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-70.0345, -15.8068],
+          [-70.0268, -15.8184],
+          [-70.0172, -15.8245],
+          [-70.0205, -15.8331],
+          [-70.0219, -15.8402],
+          [-70.0191, -15.8480],
+          [-70.0110, -15.8565]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "rtu-07",
+        "code": "RTU-07",
+        "name": "Línea RTU-07: Centro - Av. El Sol - Óvalo Salcedo - Tepro",
+        "operator": "Emp. Transportes Roma S.R.L.T.D.A.",
+        "category": "urbano",
+        "color": "#10B981",
+        "fare_pen": 1.0,
+        "student_fare_pen": 0.5
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-70.0219, -15.8402],
+          [-70.0180, -15.8442],
+          [-70.0149, -15.8515],
+          [-70.0085, -15.8620],
+          [-70.0012, -15.8732],
+          [-69.9948, -15.8810]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "rtu-11a",
+        "code": "RTU-11A",
+        "name": "Línea RTU-11A: Ciudad Universitaria UNAP - Av. Floral - Av. Simón Bolívar - Centro",
+        "operator": "Emp. Transportes María Auxiliadora S.R.L.",
+        "category": "urbano",
+        "color": "#D97706",
+        "fare_pen": 1.0,
+        "student_fare_pen": 0.5
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-70.0165, -15.8244],
+          [-70.0185, -15.8292],
+          [-70.0209, -15.8350],
+          [-70.0241, -15.8388],
+          [-70.0219, -15.8402],
+          [-70.0168, -15.8435],
+          [-70.0145, -15.8470]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "rtu-39",
+        "code": "RTU-39",
+        "name": "Línea RTU-39: Centro Histórico - Av. El Ejército - Jayllihuaya Paradero 16",
+        "operator": "Emp. Transportes Virgen del Rosario de Jayllihuaya",
+        "category": "urbano",
+        "color": "#8B5CF6",
+        "fare_pen": 1.0,
+        "student_fare_pen": 0.5
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-70.0245, -15.8382],
+          [-70.0219, -15.8402],
+          [-70.0172, -15.8458],
+          [-70.0110, -15.8598],
+          [-70.0020, -15.8755],
+          [-69.9850, -15.8915]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "lacustre-uros-taquile",
+        "code": "TITICACA-01",
+        "name": "Canal Lacustre: Puerto Muelle Puno - Islas Uros - Isla Taquile",
+        "category": "lacustre",
+        "color": "#06B6D4"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-70.0137, -15.8358],
+          [-69.9910, -15.8260],
+          [-69.9690, -15.8195],
+          [-69.8250, -15.7920],
+          [-69.6835, -15.7745]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "corredor-sillustani",
+        "code": "TUR-SILL",
+        "name": "Corredor Turístico: Puno - Paucarcolla - Sillustani",
+        "category": "turistico",
+        "color": "#EC4899"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-70.0219, -15.8402],
+          [-70.0320, -15.8050],
+          [-70.0561, -15.7436],
+          [-70.1110, -15.7310],
+          [-70.1583, -15.7219]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "corredor-sur-desaguadero",
+        "code": "PE-3S-SUR",
+        "name": "Corredor Sur: Puno - Chucuito - Ilave - Juli - Desaguadero",
+        "category": "interprovincial",
+        "color": "#F59E0B"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-70.0219, -15.8402],
+          [-69.8889, -15.8936],
+          [-69.6350, -16.0850],
+          [-69.4590, -16.2120],
+          [-69.0417, -16.5656]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": { "id": "poi-puno-centro", "name": "Plaza de Armas de Puno", "category": "paradero", "elevation_m": 3827 },
+      "geometry": { "type": "Point", "coordinates": [-70.0219, -15.8402] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "id": "poi-unap", "name": "Ciudad Universitaria UNA-Puno (Av. Floral)", "category": "paradero", "elevation_m": 3820 },
+      "geometry": { "type": "Point", "coordinates": [-70.0165, -15.8244] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "id": "poi-puerto-muelle", "name": "Puerto Muelle Puno (Lago Titicaca)", "category": "muelle", "elevation_m": 3812 },
+      "geometry": { "type": "Point", "coordinates": [-70.0137, -15.8358] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "id": "poi-terminal-puno", "name": "Terminal Terrestre de Puno", "category": "terminal", "elevation_m": 3818 },
+      "geometry": { "type": "Point", "coordinates": [-70.0162, -15.8468] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "id": "poi-aeropuerto-juliaca", "name": "Aeropuerto Internacional Inca Manco Cápac (JUL)", "category": "aeropuerto", "elevation_m": 3826 },
+      "geometry": { "type": "Point", "coordinates": [-70.1582, -15.4671] }
+    }
+  ]
+}

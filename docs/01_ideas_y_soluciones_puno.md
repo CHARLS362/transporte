@@ -1,125 +1,81 @@
 # Plan 1: Ideas y Soluciones Reales con IA — Transporte en la Región Puno
 
 > [!IMPORTANT]
-> **Propuesta de Valor Central ("AltiplanoFlow AI" / "QollaMove AI"):** Una plataforma integral de movilidad inteligente diseñada específicamente para la geografía, clima extremo, multilingüismo y realidad operativa de la Región Puno (eje Puno–Juliaca, corredores interprovinciales y transporte lacustre en el Titicaca).
+> **Propuesta de Valor Central ("AltiplanoFlow AI"):** Plataforma integral de movilidad inteligente, inclusiva (**Español / Quechua Collao / Aimara / Inglés / Portugués / Francés**) y resiliente al Altiplano, diseñada para los dolores verificables de la Región Puno: el transporte urbano RTU (con énfasis en **UNAP, Alto Puno, Salcedo y Jayllihuaya**), el corredor interprovincial **Puno–Juliaca (PE-3S)** y carreteras de alta siniestralidad, el **Aeropuerto Inca Manco Cápac** y el **Lago Titicaca (Puerto Muelle)**.
 
 ---
 
-## 1. Diagnóstico Real de la Problemática en Puno
+## 1. Diagnóstico Real y Verificable de la Problemática en Puno
 
-Para ganar una hackatón regional, la solución debe atacar dolores **concretos y verificables** de Puno, no problemas genéricos de grandes metrópolis:
+Una solución competitiva para la Región Puno debe atacar problemas concretos y cotidianos, no abstracciones genéricas:
 
-| Dimensión | Realidad en la Región Puno | Impacto Directo |
+| Dimensión | Realidad Verificada en la Región Puno | Impacto Directo |
 | :--- | :--- | :--- |
-| **Infraestructura y Congestión** | Centro histórico de Puno con calles angostas; óvalos y mercados saturados en Juliaca (Av. Circunvalación, Mercado Túpac Amaru); cuello de botella en la carretera **Puno–Juliaca (PE-3S)**. | Pérdida de 40–90 min/día, embotellamientos críticos en ferias y festividades (Candelaria). |
-| **Transporte Público** | Combis, coasters y mototaxis sin horarios fijos ni GPS público; "correteo" por pasajeros; paraderos informales; baja fiscalización. | Incertidumbre para el pasajero, inseguridad vial, congestión en paraderos no autorizados. |
-| **Clima y Contingencias** | Altitud (>3,827 msnm) con granizadas, lluvias torrenciales, heladas, neblina densa y **bloqueos/paros de carreteras** frecuentes. | Siniestros viales, viajeros varados sin información oficial en tiempo real. |
-| **Inclusión y Conectividad** | Zonas periurbanas y rurales con señal 3G/4G intermitente; población quechuahablante y aimarahablante; alta penetración de WhatsApp pero celulares de gama media/baja. | Las apps pesadas tradicionales fracasan por consumo de datos y barrera idiomática. |
-| **Gestión Municipal** | Gerencias de Transporte con fiscalización manual, datos fragmentados en papel/Excel y semáforos sin sincronización dinámica. | Decisiones reactivas en lugar de preventivas; baja recaudación y control. |
-| **Movilidad Turística** | Desconexión entre el Aeropuerto de Juliaca, Terminal Terrestre, hoteles y el Puerto Muelle (Titicaca); cobros abusivos, transporte informal y turistas varados ante bloqueos o mal clima. | Mala experiencia del visitante, pérdida de vuelos, riesgos de seguridad y daño a la imagen turística de Puno. |
+| **Transporte Urbano RTU y UNAP** | Incumplimiento y **recorte arbitrario de rutas** (RTU-02, RTU-07, RTU-11A, RTU-39, RTU-41) dejando desatendidos **Alto Puno, Salcedo y Jayllihuaya**; resistencia a respetar el **medio pasaje universitario y escolar (Ley N° 26271)**; paraderos informales en exteriores de Ciudad Universitaria (**UNA-Puno**); mototaxis sin tarifa transparente. | Sobrecosto familiar y estudiantil, largas esperas inciertas, conflictos recurrentes con Indecopi/MPP y congestión en accesos a la UNAP. |
+| **Infraestructura y Congestión** | Centro histórico de Puno con calles estrechas; mercados y óvalos saturados en Juliaca (Av. Circunvalación, Mercado Túpac Amaru); cuellos de botella en la **PE-3S** y colapsos durante la **Festividad de la Virgen de la Candelaria**, ferias y obras. | Pérdida de 40–90 min/día y planes de desvío reactivos que saturan vías alternas. |
+| **Seguridad Vial Interprovincial y Clima** | Altísima siniestralidad en **Juliaca–Arequipa** (Santa Lucía, Lampa, Ventilla), **Juliaca–Puno (PE-3S)** y **Vía Interoceánica** (Azángaro, Macusani, Sandia); minivanes informales sin control de aforo/fatiga; altitud (>3,827 msnm) con granizadas, heladas, neblina densa y bloqueos/paros. | Accidentes fatales evitables y viajeros/turistas varados sin alertas oficiales oportunas. |
+| **Transporte Lacustre (Lago Titicaca)** | **Descenso crítico del nivel del agua** y sedimentación en la bahía interior de Puno; muelles fijos (Puerto Muelle, Banchero Rossi) con dificultades de embarque y canales obstruidos hacia **Uros, Taquile y Amantaní**. | Incertidumbre operativa en salidas, mayores costos, aislamiento insular y riesgo para la cadena turística. |
+| **Inclusión y Conectividad** | Zonas periurbanas y rurales con señal 3G/4G intermitente; población quechuahablante y aimarahablante; alta penetración móvil gama media/baja. | Apps pesadas o solo en español/texto fracasan en adopción real. |
+| **Gestión Municipal** | Fiscalización manual con poco personal, ausencia de trazabilidad GPS abierta, denuncias sin geolocalización verificable y cruces lentos de ordenanzas municipales. | Decisiones reactivas en vez de preventivas y baja efectividad sancionadora. |
+| **Movilidad Turística** | Desconexión entre Aeropuerto Juliaca, Terminal Terrestre, hoteles y Puerto Muelle; cobros abusivos a visitantes; mal de altura (**soroche**) al caminar pendientes pronunciadas en Puno. | Pérdida de vuelos por bloqueos en PE-3S, inseguridad en transporte informal y deterioro de la imagen turística. |
 
 ---
 
-## 2. Soluciones Reales por Actor (4 Pilares Integrados)
+## 2. Soluciones Reales por Actor (4 Pilares Integrados en Ciclo Cerrado)
 
 ```mermaid
 flowchart TD
-    Core["Núcleo de IA Geoespacial y Predictiva\n(Telemetría + Visión + Clima + Crowdsourcing)"]
+    Core["Núcleo Multi-Agente Geoespacial\n(Orquestador IA + Telemetría + Visión + Clima + Crowdsourcing)"]
 
-    Core --> Muni["1. Municipalidad / Autoridades\nCentro de Control y Fiscalización IA"]
-    Core --> User["2. Usuario de Transporte Público\nAsistente Multimodal y Seguridad"]
-    Core --> Driver["3. Conductores Diarios\nCopiloto Vial del Altiplano"]
-    Core --> Tourist["4. Turista Nacional e Internacional\nConcierge Multimodal y Tarifa Justa"]
+    Core --> Muni["1. Municipalidad / Autoridades\nCentro de Control, Desvíos y Fiscalización"]
+    Core --> User["2. Pasajero Urbano y Universitario (UNAP)\nRutas RTU, Medio Pasaje y Voz ES/QU/AY"]
+    Core --> Driver["3. Conductores Diarios\nCopiloto Vial del Altiplano (Manos Libres)"]
+    Core --> Tourist["4. Turista Nacional e Internacional\nAcceso QR, Tarifa Justa y Anti-Soroche"]
 
-    Muni -- "Desvíos oficiales, alertas y sanciones" --> Core
-    User -- "Reportes, aforo y GPS colaborativo" --> Core
-    Driver -- "Velocidad real, baches, bloqueos y clima" --> Core
-    Tourist -- "Demanda aeropuerto/muelle y calificación formalidad" --> Core
+    Muni -- "Desvíos Candelaria/paros y sanciones" --> Core
+    User -- "Denuncias medio pasaje, recorte RTU y GPS" --> Core
+    Driver -- "Alertas granizo, neblina, bloqueos y baches" --> Core
+    Tourist -- "Demanda aeropuerto/muelle y formalidad" --> Core
 ```
 
-### Pilar A: Nivel Operativo para la Municipalidad (Gerencia de Transportes y Seguridad Vial)
+### Pilar A: Municipalidad (Gerencia de Transportes y Seguridad Vial)
+1. **Centro de Control de Tráfico con Visión IA (CCTV / Frames):** Conteo vehicular por tipo (`auto`, `combi`, `mototaxi`, `camión`), **Índice de Congestión (0–100)**, detección en zona rígida y anonimización obligatoria (**Ley N° 29733**).
+2. **Simulador IA de Desvíos (Candelaria, Obras y Paros):** Cierre interactivo de calles en MapLibre (ej. Jr. Deustua, Av. El Sol, Av. La Torre) con cálculo de saturación en vías alternas y difusión inmediata por WebSocket a los demás actores.
+3. **Mapa de Fiscalización Ciudadana y Formalidad:** Consolida denuncias geolocalizadas de **recorte de ruta RTU**, **incumplimiento de medio pasaje (Ley N° 26271)** y verificación ALPR/placa contra padrón autorizado.
+4. **Copiloto Analítico Municipal (RAG sobre Ordenanzas):** Consulta inmediata en lenguaje natural sobre ordenanzas locales, zonas rígidas, RNAT y estadísticas de incidentes.
 
-1. **Centro de Control de Tráfico con Visión Computacional (CCTV existente):**
-   - **Problema:** La municipalidad ya tiene (o puede instalar) cámaras en puntos críticos (Av. El Sol, Av. La Torre, óvalos de Juliaca), pero monitorearlas manualmente es imposible.
-   - **Solución IA:** Pipeline de visión por computadora (YOLO) que cuenta flujo vehicular en tiempo real por tipo (auto, combi, mototaxi, camión), calcula un **Índice de Congestión (0–100)** y detecta automáticamente estacionamiento indebido en zonas rígidas o embotellamientos.
-2. **Simulador IA de Desvíos para Festividades, Obras y Paros:**
-   - **Problema:** Durante la Festividad de la Virgen de la Candelaria, desfiles, obras o bloqueos, los planes de desvío se hacen "a ojo" y colapsan vías alternas.
-   - **Solución IA:** Gemelo digital ligero de la red vial que permite al operador municipal cerrar calles en el mapa y obtener automáticamente rutas alternas recomendadas, estimación de saturación y publicación instantánea a ciudadanos y conductores.
-3. **Fiscalización Inteligente y Detección de Informalidad:**
-   - **Problema:** Control manual lento de permisos de circulación, rutas autorizadas, SOAT y revisión técnica.
-   - **Solución IA:** Lectura automática de placas (ALPR) desde cámara o app de inspectores + verificación contra padrón municipal. Genera mapas de calor de infracciones recurrentes para desplegar inspectores donde realmente hacen falta.
-4. **Copiloto Analítico Municipal (Chat con Datos + Normativa):**
-   - **Problema:** Generar informes técnicos y cruzar ordenanzas municipales toma semanas.
-   - **Solución IA:** Asistente con RAG sobre ordenanzas de tránsito de Puno/Juliaca y base de datos de incidentes. El gerente puede preguntar: *"¿Qué intersecciones tuvieron más congestión los lunes entre 7 y 9 a.m. este mes y qué ordenanza aplica para restringir carga pesada?"*
+### Pilar B: Usuario de Transporte Público y Comunidad UNAP
+1. **Asistente Multimodal Inclusivo (`ES / QU / AY`):** Consultas y reportes por voz/texto en Español, Quechua Collao y Aimara sobre rutas RTU, paraderos hacia Ciudad Universitaria UNAP, hospitales y estado de vías.
+2. **Rutas RTU con ETA Híbrido y Tarifa Transparente:** Muestra recorrido oficial completo (RTU-02 Alto Puno, RTU-07 Salcedo, RTU-11A UNAP, RTU-39 Jayllihuaya), ETA estimado sin depender 100% de GPS en combis, nivel de llenado y **tarifa oficial adulto vs. medio pasaje universitario/escolar**.
+3. **Escudo Ciudadano ("Viaje Seguro" + Denuncia en 2 Toques):** Verificador de placa antes de subir y reporte rápido geolocalizado (incluso offline con cola `IndexedDB`) ante recorte de ruta, sobrecarga o negativa de medio pasaje.
 
----
+### Pilar C: Conductores Diarios (Particulares, Taxis, Mototaxis y Carga)
+1. **Copiloto Vial del Altiplano (Alertas Tempranas de Clima y Siniestralidad):** Fusión de clima (Open-Meteo / caché resiliente) + reportes validados de neblina densa, granizada en Paucarcolla (`PE-3S`), heladas en ruta Juliaca–Arequipa, baches y bloqueos.
+2. **Modo Manos Libres y Zonas Rígidas:** Botones grandes (`>=56x56 px`), reporte en 1 toque/voz y alertas antes de ingresar a zonas rígidas o vías cerradas por la Municipalidad.
+3. **Estacionamiento y Mapa de Calor de Demanda:** Predicción de cocheras en el centro de Puno y focos de demanda (salida UNAP, Terminal Terrestre, Mercado Túpac Amaru, Aeropuerto).
 
-### Pilar B: Usuario de Transporte Público (Pasajeros Urbanos, Interprovinciales y Lacustres)
-
-1. **Asistente Multimodal Inclusivo (WhatsApp + Web PWA) en Español, Quechua y Aimara:**
-   - **Problema:** Muchos usuarios no descargan apps pesadas y parte importante de la población se comunica mejor por voz o en lengua originaria.
-   - **Solución IA:** Bot conversacional por **voz y texto** (usando modelos multimodales) donde el usuario pregunta: *"¿Qué combi me lleva al Hospital Regional y en cuánto tiempo llega?"* o *"¿Hay paso normal hacia Juliaca?"* y recibe respuesta clara en audio o texto en su idioma.
-2. **Llegada Estimada Real (ETA) sin Depender 100% de GPS en Combis:**
-   - **Problema:** La mayoría de combis en Puno no tienen GPS instalado.
-   - **Solución IA:** Modelo híbrido que combina GPS de unidades formales + **crowdsourcing anónimo** de pasajeros a bordo (con gamificación/puntos) + velocidad promedio del tramo, prediciendo con IA cuándo pasa la siguiente unidad y su nivel estimado de llenado.
-3. **Planificador Multimodal (Urbano + Interprovincial + Puerto Muelle Titicaca):**
-   - **Problema:** Turistas y locales no tienen una fuente unificada que conecte combis, terminales terrestres y salidas de lanchas en el Puerto Muelle (Uros, Taquile, Amantaní).
-   - **Solución IA:** Rutas puerta a puerta con tarifas referenciales justas (evitando cobros abusivos), tiempo estimado y estado de salidas.
-4. **Seguridad Ciudadana en Ruta ("Viaje Seguro"):**
-   - **Problema:** Acoso, robos, conducción temeraria o unidades piratas.
-   - **Solución IA:** Escaneo rápido de placa antes de subir (valida si es unidad autorizada), compartir viaje en vivo y reporte rápido por foto/audio que la IA clasifica por severidad y deriva al centro municipal.
+### Pilar D: Turista Nacional e Internacional (Cero Fricción vía QR)
+1. **Acceso Instantáneo QR (`TOURIST_GUEST`) en `EN / ES / PT / FR`:** Sin registro ni descarga de app, pensada para QR en Aeropuerto Inca Manco Cápac, Terminal Terrestre y Puerto Muelle.
+2. **Planificador "Puerta a Isla" + Estado del Lago Titicaca:** Conecta Aeropuerto Juliaca ↔ Puno ↔ **Puerto Muelle (Uros, Taquile, Amantaní)** ↔ Sillustani ↔ Desaguadero, informando **muelles habilitados ante descenso del nivel del lago**, viento y oleaje.
+3. **Calculadora de Tarifa Justa (PEN / USD) y Verificador Formal:** Rango justo según ruta, horario diurno/nocturno y clima + verificación de placa de taxi/transfer o código de embarcación DICAPI.
+4. **Escudo Anti-Contingencias de Vuelo (`PE-3S`) + Ruteo Peatonal Anti-Soroche:** Alerta automática ante bloqueos/granizo hacia el Aeropuerto Juliaca y rutas peatonales de **baja pendiente** a >3,827 msnm señalando farmacias, centros de salud y botón directo **iPerú / Policía de Turismo**.
 
 ---
 
-### Pilar C: Personas que Manejan sus Vehículos a Diario (Particulares, Taxis, Mototaxis y Carga)
-
-1. **Copiloto Vial del Altiplano (Alertas de Clima Extremo y Bloqueos):**
-   - **Problema:** Neblina súbita en la vía Puno–Juliaca, granizadas que vuelven resbaladizo el asfalto, piquetes/bloqueos imprevistos y baches profundos.
-   - **Solución IA:** Fusión de datos meteorológicos + reportes por voz manos libres de otros conductores validados por IA (evitando falsas alarmas). Emite alertas habladas tempranas: *"Neblina densa a 3 km en tramo Paucarcolla; reduce velocidad a 40 km/h"*.
-2. **Predicción de Estacionamiento y Rutas Alternas en Horas Punta:**
-   - **Problema:** Conductores dando vueltas 20 minutos en el centro de Puno o zonas comerciales de Juliaca buscando cochera o atrapados en vías colapsadas.
-   - **Solución IA:** Mapa predictivo de disponibilidad de cocheras/zonas azules y ruteo inteligente que evita zonas de alta fricción (mercados, colegios en hora de salida, calles con obras).
-3. **Asistente Manos Libres para Reportes y Normativa:**
-   - **Problema:** Distracción al volante al reportar incidentes o desconocimiento de zonas rígidas/horarios de carga y descarga.
-   - **Solución IA:** Comando de voz de un toque para reportar accidentes, semáforos malogrados o baches (georreferenciados automáticamente) y alertas preventivas antes de entrar a zonas restringidas o con alta incidencia de multas.
-4. **Modo Conductor Profesional (Taxis / Mototaxis / Delivery):**
-   - **Problema:** Kilómetros recorridos en vacío consumiendo combustible innecesariamente.
-   - **Solución IA:** Mapa de calor predictivo de demanda de pasajeros por hora y evento (salidas de universidades UNA-Puno / UANCV, terminales, ferias, lluvia repentina).
-
----
-
-### Pilar D: Turista Nacional e Internacional (Movilidad Segura, Multimodal y Cultural)
-
-1. **Planificador Multimodal "Puerta a Isla" (Aeropuerto Juliaca ↔ Puno ↔ Lago Titicaca ↔ Sitios Arqueológicos):**
-   - **Problema:** Un turista que aterriza en Juliaca no sabe cómo conectar de forma segura hacia Puno, el Puerto Muelle (Uros, Taquile, Amantaní), Sillustani, Chucuito o la frontera con Bolivia (Desaguadero/Kasani).
-   - **Solución IA:** Itinerarios integrados en **Español, Inglés, Portugués y Francés** (sin obligar a descargar app, accesible por **QR en el Aeropuerto, Terminal y Puerto Muelle**) combinando transfers formales, colectivos, taxis verificados y horarios de embarcaciones lacustres con estado del viento/oleaje en el Titicaca.
-2. **Calculadora de "Tarifa Justa" y Verificador de Transporte Formal:**
-   - **Problema:** Cobros abusivos a extranjeros en taxis/mototaxis y riesgo de abordar unidades o lanchas informales sin seguro.
-   - **Solución IA:** Estima el rango de precio justo según distancia, hora y clima (ej. Aeropuerto Juliaca–Centro Puno o Plaza de Armas–Puerto Muelle) y permite escanear placa o código de embarcación para verificar si el operador está empadronado y autorizado.
-3. **Escudo Anti-Contingencias para Vuelos y Traslados:**
-   - **Problema:** Bloqueos en la carretera PE-3S (Puno–Juliaca) o granizadas hacen que turistas pierdan vuelos o queden varados sin orientación oficial.
-   - **Solución IA:** Monitorea en tiempo real el corredor hacia el Aeropuerto Inca Manco Cápac y recomienda automáticamente adelantar la salida, tomar rutas alternas seguras o contactar asistencia turística oficial (iPerú / Policía de Turismo).
-4. **Ruteo Peatonal "Anti-Soroche" (Aclimatación Inteligente):**
-   - **Problema:** Turistas recién llegados a 3,827 msnm sufren mal de altura al caminar por calles muy empinadas del centro de Puno.
-   - **Solución IA:** Opción de ruteo a pie que prioriza calles de **baja pendiente**, muestra el desnivel acumulado y señala puntos cercanos de descanso, farmacias y atención médica.
-
----
-
-## 3. Alcance Ganador para la Hackatón (MVP en 24–48 Horas)
+## 3. Estrategia de Alcance: MVP de Concurso (<2h) vs. Escalamiento Regional
 
 > [!TIP]
-> **Regla de Oro en Hackatón:** No intentes construir 20 pantallas a medias. Construye **1 núcleo sólido** y **demostraciones en vivo conectadas** que muestren el ciclo completo entre los 4 actores.
+> **Lección de viabilidad:** En una competencia con cierre estricto de commits (`1:45 pm – 4:15 pm`), el éxito depende de construir un **MVP vertical completo en ciclo cerrado** con puertos desacoplados, dejando lista la hoja de ruta a producción sin arrastrar dependencias bloqueantes.
 
-| Componente MVP | Qué demostrar en vivo frente al jurado | Factor "Wow" para el Jurado |
+| Eje | MVP Concurso (Hoy — 100% Demostrable y Resiliente) | Evolución Producción Regional (3–12 meses) |
 | :--- | :--- | :--- |
-| **1. Visión IA en Vivo** | Subir un video real de tráfico (o webcam) y ver el conteo vehicular + nivel de congestión actualizando el mapa municipal al instante. | Evidencia tangible de IA aplicada, no solo un chatbot. |
-| **2. Mapa Gemelo de Puno–Juliaca** | Dashboard municipal con PostGIS + MapLibre mostrando calor de tráfico, alertas climáticas y simulación de cierre de calle (ej. Jr. Deustua / Av. El Sol). | Contextualización 100% local en Puno. |
-| **3. Asistente Voz/Texto Multilingüe** | Enviar un audio en **Español o Quechua** reportando un bloqueo, y ver cómo aparece en el dashboard municipal y recalcula la ruta del conductor. | Inclusión social real + ciclo cerrado en tiempo real. |
-| **4. Modo Turista vía QR (EN/ES)** | Mostrar cómo un turista en el Aeropuerto de Juliaca o Puerto Muelle consulta su traslado seguro a Puno/Uros, verifica tarifa justa y recibe alerta automática de demora hacia el aeropuerto. | Alto impacto económico regional (turismo seguro y formal). |
+| **Geoespacial y Mapa** | MapLibre GL + GeoJSON real validado de Puno/Juliaca/UNAP/Titicaca + cálculo geodésico en dominio. | PostGIS 16 con índices `GIST`, grafo OSRM/Valhalla Perú y actualización continua OSM. |
+| **Tiempo Real** | WebSocket Hub nativo (`FastAPI`) + PWA Offline (`Service Worker` + `IndexedDB`). | Redis Pub/Sub + Streams en clúster + canal oficial WhatsApp Business API. |
+| **IA y Orquestación** | Orquestador Multi-Agente con Tool Calling (Gemini API opcional + adaptador determinístico cero-alucinación). | Gemini + RAG sobre `pgvector` + modelos de voz afinados con hablantes nativos Quechua/Aimara. |
+| **Visión y Clima** | `VisionAnalyzer` dual (análisis de frames/cámaras + anonimización Ley 29733) + Open-Meteo / caché Altiplano. | Edge AI (`YOLO11` en Jetson) sobre CCTV municipal RTSP + integración SENAMHI. |
 
-### Métricas de Impacto Estimadas (para el Pitch)
-- **-25% a -35%** en tiempo de respuesta municipal ante congestión e incidentes viales.
-- **-20%** en tiempo de espera incierto del usuario de transporte público.
-- **+60%** en cobertura de información vial para población quechuahablante y aimarahablante.
-- **-40%** en incidentes de sobreprecio o pérdida de conexiones aeroportuarias/lacustres en turistas.
-- **Reducción medible** de siniestros por alertas tempranas de neblina, granizo y puntos negros.
+### Métricas de Impacto Esperadas (Sustentación)
+- **-25% a -35%** en tiempo de respuesta municipal ante bloqueos, granizadas y congestión en horas punta.
+- **+70%** en trazabilidad de denuncias ciudadanas por recorte de rutas RTU e incumplimiento de medio pasaje UNAP.
+- **-40%** en incidentes de sobreprecio o pérdida de vuelos por contingencias en la vía `PE-3S`.
+- **+60%** en accesibilidad de información vial para población quechuahablante y aimarahablante.
