@@ -50,4 +50,25 @@ Todos los skills están versionados y estructurados en [`.agents/skills/`](.agen
 
 ---
 
+## 4. Claude Code (Anthropic) — Construcción del MVP funcional
+
+- **Modelo:** Claude Opus 5.5 en Claude Code (app de escritorio), como orquestador y desarrollador principal.
+- **Herramientas de IA intentadas:** Codex CLI 0.164 (OpenAI) no pudo usarse: la cuenta de ChatGPT rechazó todos los modelos configurados (`model_not_found`); su carril (pruebas, datos semilla, íconos) lo asumió Claude Code. Antigravity (Gemini) trabajó en paralelo en documentación y arquitectura.
+- **Skills usadas:** `hackathon-1h-sprint`, `multi-agent-collab`, `clean-fastapi-module`, `puno-geo-domain`, `maplibre-command-ui`, `elevenlabs-voice`, `altiplano-design-system`, `frontend-design`, `emil-design-eng` (instalada con `npx skills add emilkowalski/skills`).
+- **Bitácora detallada de cada acción:** [`docs/sprint/BITACORA.md`](docs/sprint/BITACORA.md).
+
+| # | Hora (PET) | Prompt del Participante | Acción y Resultado Obtenido |
+| :-: | :---: | :--- | :--- |
+| C1 | 14:40 | `dime el estado de esta carpeta por favor` | Diagnóstico del repo: solo documentación, sin código. |
+| C2 | 14:44 | `agrega los skills ... incluye a codex y eleven labs y anti gravity ...` | 5 skills nuevas (sprint 1 h, colaboración multiagente, Codex, Antigravity, ElevenLabs), `AGENTS.md` raíz, tablero y `.env.example`, alineados con `.agents/AGENTS.md`. |
+| C3 | 14:49 | `revisa todo por favor jale cambios del repo remoto y respetando ello ...` | `git fetch`/`pull`; se respetó la estructura de Antigravity (roles y carpetas) sin sobrescribirla. |
+| C4 | 14:51 | `como va proceder a sacar el mvp funcional ... en aprox 45 minutos ...` | Plan minuto a minuto, reparto por carriles y lista de recursos visuales. |
+| C5 | 14:52 | `anota tambien una bitacora ... te dejare todo para que tu lo orquestes ...` | Construcción completa: contrato `EventoVial`, API FastAPI hexagonal (22 pruebas en verde), web Next.js + MapLibre, seeds del corredor PE-3S. |
+| C6 | 15:05 | `agrega skills de diseño frontend y que los iconos y assets las genere codex ...` | Codex falló por modelo no disponible; íconos SVG propios y skill `altiplano-design-system`. |
+| C7 | 15:07 | `la idea es un monitoreo real del transporte inmersivo ...` | Mapa 3D nocturno, vuelo de cámara, flota simulada sobre corredores reales, pulsos en incidentes graves. |
+| C8 | 15:09 | `piensa en todos los roles ... se severo con el diseño ...` | Una pantalla, cuatro vistas por rol (municipal, pasajero, conductor, turista), cada una con una pregunta y solo sus acciones. |
+| C9 | 15:13 | `en el frontend usa la skill de emils kowalsky` / `instala esto: npx skills@latest add emilkowalski/skills` | Skills instaladas y aplicadas: curvas ease-out, 150–250 ms, presión `scale(0.97)`, escalonado corto, movimiento reducido con fundido. |
+
+---
+
 *Nota: Este historial se continuará actualizando en cada commit posterior antes del cierre oficial a las **4:15 pm**.*

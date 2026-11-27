@@ -156,7 +156,17 @@ button:active:not(:disabled) { transform: scale(0.97); }
 @keyframes entrar { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 .mensaje, .veredicto { animation: entrar 200ms var(--ease-out) both; }
 .hito-valor { transition: color 200ms var(--ease-out); }
-@media (hover: hover) { .ejemplos button:hover, .camara button:hover { transform: translateY(-1px); } }
+@media (hover: hover) and (pointer: fine) { .ejemplos button:hover, .camara button:hover { transform: translateY(-1px); } }
+.lista li:nth-child(2) { animation-delay: 40ms; }
+.lista li:nth-child(3) { animation-delay: 70ms; }
+.lista li:nth-child(4) { animation-delay: 95ms; }
+.lista li:nth-child(n+5) { animation-delay: 115ms; }
+.acciones button { transition: transform 160ms var(--ease-out), filter 200ms ease, opacity 200ms ease; }
+.acciones button:disabled { filter: blur(0.6px); }
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  /* Menos movimiento, no cero: sin desplazamientos, se conserva un fundido corto. */
+  .lista li, .mensaje, .veredicto { animation: fundido 150ms ease both; animation-delay: 0ms !important; }
+  button:active:not(:disabled) { transform: none; }
+  @media (hover: hover) and (pointer: fine) { .ejemplos button:hover, .camara button:hover { transform: none; } }
 }
+@keyframes fundido { from { opacity: 0; } to { opacity: 1; } }
